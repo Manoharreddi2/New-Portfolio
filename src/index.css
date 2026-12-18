@@ -29,7 +29,7 @@
 }
 
 :root {
-  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --serif: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gutter: clamp(20px, 5vw, 64px);
@@ -83,9 +83,7 @@ img {
 }
 
 em {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
 }
 
 ::selection {
@@ -175,7 +173,8 @@ em {
 
 .wordmark {
   font-family: var(--serif);
-  font-size: 1.6rem;
+  font-weight: 700;
+  font-size: 1.35rem;
   line-height: 1;
   letter-spacing: -0.01em;
 }
@@ -343,9 +342,10 @@ em {
 
 .hero-name {
   font-family: var(--serif);
-  font-size: clamp(3.4rem, 10.5vw, 9rem);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 7.5vw, 6.5rem);
   line-height: 0.95;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
 }
 
 .hero-sub {
@@ -439,10 +439,10 @@ em {
 
 .section-title {
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(3rem, 7vw, 6rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 .section-lead {
@@ -468,8 +468,6 @@ em {
 
 .statement em {
   color: var(--accent);
-  font-size: 1.08em;
-  letter-spacing: -0.01em;
 }
 
 .about-body {
@@ -500,9 +498,10 @@ em {
 
 .stat dd {
   font-family: var(--serif);
-  font-size: clamp(3rem, 5.5vw, 4.75rem);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 5vw, 4.25rem);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
 .stat dt {
@@ -572,11 +571,12 @@ em {
 }
 
 .cover-title {
-  max-width: 11ch;
+  max-width: 12ch;
   font-family: var(--serif);
-  font-size: clamp(2.6rem, 5.4vw, 5rem);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 4.6vw, 4.25rem);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   transform-origin: left top;
   transition: transform 1.2s var(--ease);
 }
@@ -627,10 +627,10 @@ em {
 
 .work-title {
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.4rem, 4vw, 3.6rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   margin-bottom: 20px;
 }
 
@@ -672,8 +672,10 @@ em {
 
 .row dt {
   font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
-  line-height: 1.15;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
 .row dd {
@@ -702,8 +704,10 @@ em {
 
 .edu-title {
   font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
-  line-height: 1.15;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
 .edu-degree {
@@ -733,7 +737,6 @@ em {
 
 .contact-title em {
   color: var(--accent);
-  letter-spacing: -0.01em;
 }
 
 .contact-email {
@@ -742,9 +745,10 @@ em {
   gap: 14px;
   margin-top: clamp(40px, 5vw, 64px);
   font-family: var(--serif);
-  font-size: clamp(1.8rem, 4.2vw, 3.6rem);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3.8vw, 3.2rem);
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   word-break: break-all;
   padding-bottom: 6px;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
