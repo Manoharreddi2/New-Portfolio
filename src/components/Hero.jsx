@@ -1,14 +1,21 @@
 import React from 'react';
 import { profile } from '../data';
 import { Icon, GithubIcon, LinkedinIcon } from './Icons';
-import { BackgroundLines } from './ui/BackgroundLines';
 import { TracingBeam } from './ui/TracingBeam';
 
 const Hero = () => {
   return (
     <header id="home" className="hero">
       <TracingBeam className="hero-beam">
-        <BackgroundLines className="hero-lines" svgOptions={{ duration: 10 }}>
+        <div className="hero-photo">
+          <img
+            className="hero-photo-img"
+            src="/hero/mountains.webp"
+            srcSet="/hero/mountains-1200.webp 1200w, /hero/mountains.webp 2400w"
+            sizes="100vw"
+            alt=""
+            fetchPriority="high"
+          />
           <div className="hero-copy">
             <h1 className="hero-title">
               <span className="hero-intro">I&apos;m</span>
@@ -32,7 +39,7 @@ const Hero = () => {
               <a href={`mailto:${profile.email}`} aria-label="Email"><Icon name="mail" size={20} /></a>
             </div>
           </div>
-        </BackgroundLines>
+        </div>
       </TracingBeam>
     </header>
   );
