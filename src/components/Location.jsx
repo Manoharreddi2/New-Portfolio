@@ -49,7 +49,7 @@ const guessLocation = async () => {
         return {
           lat: geo.lat,
           lng: geo.lng,
-          label: "You're around here",
+          label: geo.city ? `You're in ${geo.city}` : "You're around here",
           kind: 'ip',
           city: geo.city,
           country: geo.country ? countryName(geo.country) : null,
@@ -106,7 +106,7 @@ const Location = ({ isDarkMode }) => {
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         setLocating('done');
-        moveTo({ lat: coords.latitude, lng: coords.longitude, label: "You're here", kind: 'exact' });
+        moveTo({ lat: coords.latitude, lng: coords.longitude, label: "You're right here", kind: 'exact', city: spot?.city });
       },
       () => setLocating('denied'),
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
@@ -129,7 +129,9 @@ const Location = ({ isDarkMode }) => {
   } else if (spot?.kind === 'guess') {
     answer = <>Looks like you&apos;re somewhere in <strong>{spot.country}</strong>.</>;
   } else if (spot?.kind === 'exact') {
-    answer = <>Found you, at <strong>{formatCoords(spot.lat, spot.lng)}</strong>.</>;
+    answer = spot.city
+      ? <>Found you in <strong>{spot.city}</strong>, at {formatCoords(spot.lat, spot.lng)}.</>
+      : <>Found you, at <strong>{formatCoords(spot.lat, spot.lng)}</strong>.</>;
   } else if (spot) {
     answer = <>I couldn&apos;t tell where you are, but you&apos;re welcome here.</>;
   }
