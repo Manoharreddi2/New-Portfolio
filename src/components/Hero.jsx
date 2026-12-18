@@ -8,13 +8,20 @@ const Hero = () => {
     <header id="home" className="hero">
       <TracingBeam className="hero-beam">
         <div className="hero-photo">
+          {/* Day photo shows in light mode, night photo in dark mode; CSS crossfades them with a blur. */}
           <img
-            className="hero-photo-img"
+            className="hero-photo-img hero-photo-day"
             src="/hero/mountains.webp"
             srcSet="/hero/mountains-1200.webp 1200w, /hero/mountains.webp 2400w"
             sizes="100vw"
             alt=""
-            fetchPriority="high"
+          />
+          <img
+            className="hero-photo-img hero-photo-night"
+            src="/hero/night.webp"
+            srcSet="/hero/night-1200.webp 1200w, /hero/night.webp 2400w"
+            sizes="100vw"
+            alt=""
           />
           <div className="hero-copy">
             <h1 className="hero-title">
