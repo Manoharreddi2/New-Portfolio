@@ -1,63 +1,25 @@
 import React from 'react';
+import SectionHeader from './SectionHeader';
+import { skills } from '../data';
+import { Icon } from './Icons';
 
-const Skills = () => {
-    return (
-        <section id="skills" className="section-animate">
-            <h2>Technical Skills</h2>
-            <div className="skills-grid">
-                <div className="skill-category section-animate" style={{ transitionDelay: '0s' }}>
-                    <h3>Frontend Development</h3>
-                    <div className="skill-tags">
-                        <span className="skill-tag">HTML</span>
-                        <span className="skill-tag">CSS</span>
-                        <span className="skill-tag">JavaScript</span>
-                        <span className="skill-tag">React.js</span>
-                    </div>
-                </div>
-
-                <div className="skill-category section-animate" style={{ transitionDelay: '0.1s' }}>
-                    <h3>Backend Development</h3>
-                    <div className="skill-tags">
-                        <span className="skill-tag">Java</span>
-                        <span className="skill-tag">Spring Boot</span>
-                        <span className="skill-tag">JDBC</span>
-                        <span className="skill-tag">MYSQL (DB)</span>
-                        <span className="skill-tag">Python</span>
-                    </div>
-                </div>
-
-                <div className="skill-category section-animate" style={{ transitionDelay: '0.2s' }}>
-                    <h3>Computer Science Subjects</h3>
-                    <div className="skill-tags">
-                        <span className="skill-tag">DSA</span>
-                        <span className="skill-tag">Operating Systems</span>
-                        <span class="skill-tag">Computer Networks</span>
-                    </div>
-                </div>
-
-                <div className="skill-category section-animate" style={{ transitionDelay: '0.3s' }}>
-                    <h3>Build & Tools</h3>
-                    <div className="skill-tags">
-                        <span className="skill-tag">Git</span>
-                        <span className="skill-tag">GitHub</span>
-                        <span className="skill-tag">Postman</span>
-                        <span className="skill-tag">Intellij</span>
-                        <span className="skill-tag">VS Code</span>
-                        <span className="skill-tag">Jupyter Notebook</span>
-                    </div>
-                </div>
-
-                <div className="skill-category section-animate" style={{ transitionDelay: '0.4s' }}>
-                    <h3>Soft Skills</h3>
-                    <div className="skill-tags">
-                        <span className="skill-tag">Communication</span>
-                        <span className="skill-tag">Teamwork</span>
-                        <span className="skill-tag">Leadership</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-};
+const Skills = () => (
+  <section id="skills" className="section">
+    <SectionHeader index="03" eyebrow="Skills" title="Tools I reach for." />
+    <div className="skills-grid">
+      {skills.map((s, i) => (
+        <div className="card skill-card reveal" key={s.title} style={{ transitionDelay: `${i * 0.06}s` }}>
+          <div className="skill-head">
+            <span className="icon-chip"><Icon name={s.icon} /></span>
+            <h3>{s.title}</h3>
+          </div>
+          <div className="tags">
+            {s.items.map((t) => <span className="tag" key={t}>{t}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+);
 
 export default Skills;

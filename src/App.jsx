@@ -7,84 +7,68 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import CloudShader from './components/CloudShader';
+
+const getInitialDark = () => localStorage.getItem('theme') !== 'light';
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(true); // Default to dark mode
+  const [isDarkMode, setIsDarkMode] = useState(getInitialDark);
 
   useEffect(() => {
-    // Check local storage for theme preference
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-      setIsDarkMode(false);
-      document.body.classList.add('light-mode');
-    } else {
-      setIsDarkMode(true);
-      document.body.classList.remove('light-mode');
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    if (isDarkMode) {
-      document.body.classList.add('light-mode');
-      localStorage.setItem('theme', 'light');
-    } else {
-      document.body.classList.remove('light-mode');
-      localStorage.setItem('theme', 'dark');
-    }
-    setIsDarkMode(!isDarkMode);
-  };
+    document.documentElement.dataset.theme = isDarkMode ? 'dark' : 'light';
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+  }, [isDarkMode]);
 
   useEffect(() => {
-    // Intersection Observer for scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    });
+    // Reveal elements as they scroll into view
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    const elements = document.querySelectorAll('.section-animate, .skill-category, .project-card, .education-item');
-    elements.forEach(el => observer.observe(el));
-
-    // Mouse glow effect — skip on touch/mobile devices for performance
-    const isMobile = window.matchMedia('(max-width: 768px)').matches || 'ontouchstart' in window;
-    const glow = document.getElementById('glow');
-    const handleMouseMove = (e) => {
-      if (glow) {
-        glow.style.left = e.clientX - 250 + 'px';
-        glow.style.top = e.clientY - 250 + 'px';
-      }
+    // Soft spotlight that follows the cursor (desktop only)
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const onMove = (e) => {
+      document.documentElement.style.setProperty('--mx', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--my', `${e.clientY}px`);
     };
-    if (!isMobile) {
-      document.addEventListener('mousemove', handleMouseMove);
-    }
+    if (finePointer) window.addEventListener('mousemove', onMove, { passive: true });
 
     return () => {
-      elements.forEach(el => observer.unobserve(el));
-      document.removeEventListener('mousemove', handleMouseMove);
       observer.disconnect();
+      window.removeEventListener('mousemove', onMove);
     };
-  }, []); // Run once on mount
+  }, []);
 
   return (
     <>
-      <Navbar isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
+      <div className="bg-layer" aria-hidden="true">
+        <div className="bg-grid" />
+        <div className="bg-spotlight" />
+      </div>
 
-      <div className="background-grid"></div>
-      <div className="glow-effect" id="glow"></div>
+      <div className="hero-clouds" aria-hidden="true">
+        <CloudShader isDarkMode={isDarkMode} />
+      </div>
 
-      <div className="container">
+      <Navbar isDarkMode={isDarkMode} toggleTheme={() => setIsDarkMode((d) => !d)} />
+
+      <main className="container">
         <Hero />
         <About />
         <Education />
         <Skills />
         <Projects />
         <Contact />
-      </div>
+      </main>
 
       <Footer />
     </>

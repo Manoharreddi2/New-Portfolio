@@ -1,63 +1,68 @@
 import React, { useState, useEffect } from 'react';
+import { navItems, profile } from '../data';
+import { Icon } from './Icons';
 
 const Navbar = ({ isDarkMode, toggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
     let ticking = false;
     const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 50);
-          ticking = false;
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        setIsScrolled(window.scrollY > 20);
+        const marker = window.scrollY + window.innerHeight * 0.35;
+        let current = '';
+        navItems.forEach(({ id }) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= marker) current = id;
         });
-        ticking = true;
-      }
+        setActive(current);
+        ticking = false;
+      });
     };
-
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <nav id="navbar" className={isScrolled ? 'scrolled' : ''}>
-      <div className="nav-container">
-        <div className="nav-logo">PM</div>
-        <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`} id="navLinks">
-          <li><a href="#home" onClick={closeMenu}>Home</a></li>
-          <li><a href="#about" onClick={closeMenu}>About</a></li>
-          <li><a href="#education" onClick={closeMenu}>Education</a></li>
-          <li><a href="#skills" onClick={closeMenu}>Skills</a></li>
-          <li><a href="#projects" onClick={closeMenu}>Projects</a></li>
-          <li><a href="#contact" onClick={closeMenu}>Contact</a></li>
+    <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${isMenuOpen ? 'menu-open' : ''}`}>
+      <div className="nav-inner">
+        <a href="#home" className="nav-logo" onClick={closeMenu} aria-label="Back to top">
+          <span className="logo-mark">{profile.initials}</span>
+        </a>
+
+        <ul className="nav-links">
+          {navItems.map(({ id, label }) => (
+            <li key={id}>
+              <a href={`#${id}`} onClick={closeMenu} className={active === id ? 'active' : ''}>{label}</a>
+            </li>
+          ))}
         </ul>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-          <button className="theme-toggle" id="themeToggle" onClick={toggleTheme}>
-            {isDarkMode ? (
-              <svg className="theme-icon" id="themeIcon" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-            ) : (
-              <svg className="theme-icon" id="themeIcon" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            )}
-            <span id="themeText">{isDarkMode ? 'Light' : 'Dark'}</span>
+
+        <div className="nav-actions">
+          <button
+            className="icon-btn"
+            onClick={toggleTheme}
+            aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDarkMode ? 'Light mode' : 'Dark mode'}
+          >
+            <Icon name={isDarkMode ? 'sun' : 'moon'} />
           </button>
-          <div className="menu-toggle" id="menuToggle" onClick={toggleMenu}>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+          <button
+            className="icon-btn menu-toggle"
+            onClick={() => setIsMenuOpen((o) => !o)}
+            aria-label="Toggle menu"
+            aria-expanded={isMenuOpen}
+          >
+            <span /><span />
+          </button>
         </div>
       </div>
     </nav>
