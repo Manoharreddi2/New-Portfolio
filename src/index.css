@@ -1184,6 +1184,7 @@ html {
 }
 
 .location-answer {
+  min-height: 1.6em;
   margin-top: 22px;
   font-size: clamp(1.15rem, 1.8vw, 1.4rem);
   color: var(--muted);
@@ -1204,8 +1205,45 @@ html {
   font-weight: 600;
 }
 
-.location-lead {
-  margin-top: 10px;
+.location-distance {
+  margin-top: 8px;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease) 0.25s;
+}
+
+.location-distance.is-shown {
+  opacity: 1;
+}
+
+.location-actions {
+  margin-top: 30px;
+}
+
+.location-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.location-crosshair {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.location-crosshair::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.location-note {
+  margin-top: 12px;
+  font-size: 0.82rem;
   color: var(--muted);
   max-width: 420px;
 }

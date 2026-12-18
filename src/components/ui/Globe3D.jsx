@@ -16,7 +16,7 @@ const TEXTURES = {
   bump: '/globe/earth-bump.webp',
 };
 
-const SPIN_DURATION = 2.8; // seconds
+const SPIN_DURATION = 2.8; // seconds for the first spin-in; later moves reuse it
 const SPIN_TURNS = 0.85; // how much of a turn the spin-in covers
 
 function latLngToVector3(lat, lng, radius) {
@@ -97,29 +97,45 @@ function RotatingGlobe({ config, markers, focus, active, arrived, isDarkMode, on
 
   const geometry = useMemo(() => new THREE.SphereGeometry(config.radius, 64, 64), [config.radius]);
 
-  // Spin-in state lives in refs so the animation never re-renders React.
-  const targetY = useMemo(() => (focus ? facingRotationY(focus.lat, focus.lng) : 0), [focus]);
-  const spin = useRef({ start: null, from: targetY - SPIN_TURNS * Math.PI * 2, done: false });
+  // Tween state lives in refs so the animation never re-renders React.
+  // Y rotation brings the focus longitude to the front, X tilts its latitude level.
+  const tween = useRef(null);
+  const focusKey = focus ? `${focus.lat},${focus.lng}` : '';
+
+  useEffect(() => {
+    if (!focus) return;
+    const g = groupRef.current;
+    const toY = facingRotationY(focus.lat, focus.lng);
+    const toX = (focus.lat * Math.PI) / 180;
+    if (!g || tween.current === null) {
+      // First focus: start most of a turn away so the globe spins in.
+      tween.current = { start: null, fromY: toY - SPIN_TURNS * Math.PI * 2, fromX: 0, toY, toX, done: false };
+      if (g) g.rotation.set(0, tween.current.fromY, 0);
+      return;
+    }
+    // Later focus changes: turn the short way round from where the globe is now.
+    let dy = toY - g.rotation.y;
+    dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+    tween.current = { start: null, fromY: g.rotation.y, fromX: g.rotation.x, toY: g.rotation.y + dy, toX, done: false };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run only when the point itself changes
+  }, [focusKey]);
 
   useFrame((state, delta) => {
     const g = groupRef.current;
     if (!g) return;
-    const s = spin.current;
-    if (!focus) {
+    const tw = tween.current;
+    if (!tw) {
       g.rotation.y += delta * config.autoRotateSpeed * 0.1;
       return;
     }
-    if (s.done) return;
-    if (!active) {
-      // Idle drift before the section is on screen.
-      if (s.start === null) g.rotation.y = s.from;
-      return;
-    }
-    if (s.start === null) s.start = state.clock.elapsedTime;
-    const t = Math.min(1, (state.clock.elapsedTime - s.start) / SPIN_DURATION);
-    g.rotation.y = s.from + (targetY - s.from) * easeOutCubic(t);
+    if (tw.done || !active) return;
+    if (tw.start === null) tw.start = state.clock.elapsedTime;
+    const t = Math.min(1, (state.clock.elapsedTime - tw.start) / SPIN_DURATION);
+    const k = easeOutCubic(t);
+    g.rotation.y = tw.fromY + (tw.toY - tw.fromY) * k;
+    g.rotation.x = tw.fromX + (tw.toX - tw.fromX) * k;
     if (t >= 1) {
-      s.done = true;
+      tw.done = true;
       onArrive?.();
     }
   });
@@ -198,13 +214,10 @@ function Atmosphere({ radius, color, intensity, blur }) {
 function Scene({ markers, config, focus, active, arrived, isDarkMode, onArrive, canRotate }) {
   const { camera } = useThree();
 
-  // Tilt the camera to the focus latitude so the point sits mid-globe.
   useEffect(() => {
-    const d = config.radius * 3.5;
-    const lat = ((focus?.lat ?? 0) * Math.PI) / 180;
-    camera.position.set(0, d * Math.sin(lat), d * Math.cos(lat));
+    camera.position.set(0, 0, config.radius * 3.5);
     camera.lookAt(0, 0, 0);
-  }, [camera, config.radius, focus]);
+  }, [camera, config.radius]);
 
   return (
     <>
@@ -265,6 +278,12 @@ export function Globe3D({ markers = [], focus, active = true, isDarkMode = false
   // On touch screens dragging the globe would hijack page scrolling.
   const [canRotate] = useState(() => !window.matchMedia('(pointer: coarse)').matches);
   const [arrived, setArrived] = useState(false);
+  const focusKey = focus ? `${focus.lat},${focus.lng}` : '';
+  const [shownKey, setShownKey] = useState(focusKey);
+  if (shownKey !== focusKey) {
+    setShownKey(focusKey);
+    setArrived(false);
+  }
   const handleArrive = useCallback(() => {
     setArrived(true);
     onArrive?.();
