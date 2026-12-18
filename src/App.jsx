@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import { TracingBeam } from './components/ui/TracingBeam';
 import About from './components/About';
 import Education from './components/Education';
 import Skills from './components/Skills';
@@ -45,11 +46,13 @@ function App() {
       <Hero />
 
       <main className="container">
-        <About />
-        <Projects />
-        <Skills />
-        <Education />
-        <Contact />
+        <TracingBeam>
+          <About />
+          <Projects />
+          <Skills />
+          <Education />
+          <Contact />
+        </TracingBeam>
       </main>
 
       <Footer />
