@@ -26,7 +26,7 @@ export const education = [
   },
   {
     title: 'Intermediate',
-    degree: 'Maths Stream (MPC)',
+    degree: 'Maths, Physics, Chemistry (MPC)',
     school: 'Sri Chaitanya Junior College',
     years: '2019 – 2021',
   },
