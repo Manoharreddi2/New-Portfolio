@@ -10,7 +10,7 @@ const stats = [
 
 const About = () => (
   <section id="about" className="section">
-    <SectionHeader index="01" eyebrow="About" title="A developer who enjoys the whole stack." />
+    <SectionHeader eyebrow="About" title="A developer who enjoys the whole stack." />
     <div className="about-grid">
       <p className="about-text reveal">
         Passionate web developer with expertise in modern web technologies and strong foundations in

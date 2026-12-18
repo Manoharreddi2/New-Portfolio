@@ -5,7 +5,7 @@ import { Icon } from './Icons';
 
 const Education = () => (
   <section id="education" className="section">
-    <SectionHeader index="02" eyebrow="Education" title="Where I learned the fundamentals." />
+    <SectionHeader eyebrow="Education" title="Where I learned the fundamentals." />
     <ol className="timeline">
       {education.map((e, i) => (
         <li className="timeline-item reveal" key={e.title} style={{ transitionDelay: `${i * 0.08}s` }}>

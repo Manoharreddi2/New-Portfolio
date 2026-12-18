@@ -5,7 +5,7 @@ import { Icon, GithubIcon } from './Icons';
 
 const Projects = () => (
   <section id="projects" className="section">
-    <SectionHeader index="04" eyebrow="Projects" title="Things I've built.">
+    <SectionHeader eyebrow="Projects" title="Things I've built.">
       Full-stack apps, secure APIs and machine-learning experiments.
     </SectionHeader>
     <div className="projects-grid">

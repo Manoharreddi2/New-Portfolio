@@ -14,11 +14,11 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
       ticking = true;
       window.requestAnimationFrame(() => {
         setIsScrolled(window.scrollY > 20);
-        const marker = window.scrollY + window.innerHeight * 0.35;
+        const marker = window.innerHeight * 0.35;
         let current = '';
         navItems.forEach(({ id }) => {
           const el = document.getElementById(id);
-          if (el && el.offsetTop <= marker) current = id;
+          if (el && el.getBoundingClientRect().top <= marker) current = id;
         });
         setActive(current);
         ticking = false;

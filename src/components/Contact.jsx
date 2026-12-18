@@ -5,7 +5,7 @@ import { Icon, GithubIcon, LinkedinIcon } from './Icons';
 const Contact = () => (
   <section id="contact" className="section">
     <div className="contact-card reveal">
-      <span className="eyebrow"><span className="eyebrow-num">05</span>Contact</span>
+      <span className="eyebrow">Contact</span>
       <h2>Let&apos;s build something together.</h2>
       <p className="muted">
         I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of your vision.

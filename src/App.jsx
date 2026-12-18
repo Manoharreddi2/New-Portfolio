@@ -7,7 +7,6 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import CloudShader from './components/CloudShader';
 
 const getInitialDark = () => localStorage.getItem('theme') !== 'light';
 
@@ -55,14 +54,11 @@ function App() {
         <div className="bg-spotlight" />
       </div>
 
-      <div className="hero-clouds" aria-hidden="true">
-        <CloudShader isDarkMode={isDarkMode} />
-      </div>
-
       <Navbar isDarkMode={isDarkMode} toggleTheme={() => setIsDarkMode((d) => !d)} />
 
+      <Hero isDarkMode={isDarkMode} />
+
       <main className="container">
-        <Hero />
         <About />
         <Education />
         <Skills />
