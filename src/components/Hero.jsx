@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { greetings, profile } from '../data';
+import React from 'react';
+import { profile } from '../data';
 import { Icon, GithubIcon, LinkedinIcon } from './Icons';
 import { CloudShader } from './ui/CloudShader';
 
@@ -9,33 +9,12 @@ const SKIES = {
 };
 
 const Hero = ({ isDarkMode }) => {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((i) => (i + 1) % greetings.length);
-    }, 1800);
-    return () => clearInterval(interval);
-  }, []);
-
-  const prev = (index - 1 + greetings.length) % greetings.length;
-
   return (
     <header id="home" className="hero">
       <CloudShader className="hero-sky" speed={1} count={6} {...SKIES[isDarkMode ? 'dark' : 'light']}>
         <div className="hero-copy">
           <h1 className="hero-title">
-            <span className="greeting-track" aria-live="polite">
-              {greetings.map((g, i) => (
-                <span
-                  key={g}
-                  className={`greeting ${i === index ? 'is-active' : i === prev ? 'is-exit' : ''}`}
-                  aria-hidden={i !== index}
-                >
-                  {g}, I&apos;m
-                </span>
-              ))}
-            </span>
+            <span className="hero-intro">I&apos;m</span>
             <span className="hero-name">{profile.firstName} <em>{profile.lastName}</em></span>
           </h1>
 

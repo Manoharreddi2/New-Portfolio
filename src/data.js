@@ -8,13 +8,6 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/purukutapu-manohar-a40220254',
 };
 
-export const greetings = [
-  'Hello', 'Namaste', 'Namaskaram', 'Hola', 'Bonjour', 'Vanakkam',
-  'Konnichiwa', 'Annyeonghaseyo', 'Ciao',
-  'Ni Hao', 'Privet', 'Assalamu Alaikum', 'Sat Sri Akal',
-  'Ola', 'Hallo',
-];
-
 export const navItems = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Work' },

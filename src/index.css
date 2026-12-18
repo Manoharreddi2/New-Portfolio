@@ -308,36 +308,12 @@ em {
   margin-bottom: 26px;
 }
 
-.greeting-track {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 1.5em;
-  overflow: hidden;
-  font-family: var(--sans);
+.hero-intro {
   font-size: clamp(1rem, 1.6vw, 1.2rem);
   font-weight: 500;
   letter-spacing: 0.02em;
   opacity: 0.92;
-  margin-bottom: 8px;
-}
-
-.greeting {
-  position: absolute;
-  inset: 0 0 auto;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(100%);
-  transition: transform 0.9s var(--ease), opacity 0.9s var(--ease);
-}
-
-.greeting.is-active {
-  opacity: 1;
-  transform: none;
-}
-
-.greeting.is-exit {
-  transform: translateY(-100%);
+  margin-bottom: 10px;
 }
 
 .hero-name {
