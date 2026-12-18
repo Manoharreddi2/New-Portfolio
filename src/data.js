@@ -55,14 +55,6 @@ export const skills = [
 
 export const projects = [
   {
-    title: 'Envoy',
-    tagline: 'Autonomous AI job-application agent',
-    description:
-      'Finds jobs posted in the last 24 hours straight from company career pages (Greenhouse, Lever, Ashby, SmartRecruiters), scores each against your verified profile, tailors your resume and cover letter, waits for your approval, then tracks replies in Gmail.',
-    live: 'https://envoysite.vercel.app',
-    tech: ['React 19', 'TypeScript', 'FastAPI', 'PostgreSQL + pgvector', 'Redis', 'Celery', 'OpenAI', 'Gmail API', 'Docker'],
-  },
-  {
     title: 'Enterprise Document Intelligence',
     tagline: 'RAG system with cited, verifiable answers',
     description:

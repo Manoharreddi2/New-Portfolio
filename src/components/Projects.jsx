@@ -6,7 +6,7 @@ import { Icon, GithubIcon } from './Icons';
 const Projects = () => (
   <section id="projects" className="section">
     <SectionHeader eyebrow="Projects" title="Selected work">
-      Six projects I'm proudest of, from AI agents and RAG to microservices and live products.
+      Projects I'm proudest of, from RAG and microservices to live products.
     </SectionHeader>
     <div className="projects-grid">
       {projects.map((p, i) => (
