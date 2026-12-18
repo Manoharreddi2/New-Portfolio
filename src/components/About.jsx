@@ -1,30 +1,32 @@
 import React from 'react';
-import SectionHeader from './SectionHeader';
-import { skills } from '../data';
+import { projects } from '../data';
 
 const stats = [
   { value: '40+', label: 'GitHub repositories' },
-  { value: `${skills.reduce((n, s) => n + s.items.length, 0)}`, label: 'Skills & tools' },
-  { value: '2025', label: 'B.Tech, CSE (AIML)' },
+  { value: String(projects.filter((p) => p.live).length), label: 'Products live in production' },
+  { value: '96%', label: 'Answer accuracy on my RAG benchmark' },
 ];
 
 const About = () => (
   <section id="about" className="section">
-    <SectionHeader eyebrow="About" title="A developer who enjoys the whole stack." />
-    <div className="about-grid">
-      <p className="about-text reveal">
-        Passionate web developer with expertise in modern web technologies and strong foundations in
-        computer science fundamentals. I love building scalable applications and solving complex problems
-        through clean, efficient code.
+    <p className="label reveal">About</p>
+    <div className="about">
+      <h2 className="statement reveal">
+        I build full-stack products end to end, from <em>Spring Boot</em> and <em>FastAPI</em> back
+        ends to interfaces people enjoy using, with a growing focus on <em>applied AI</em>.
+      </h2>
+      <p className="about-body reveal">
+        Passionate web developer with strong foundations in computer science. I love building scalable
+        applications and solving complex problems through clean, efficient code, and shipping them to real users.
       </p>
-      <div className="stats reveal">
+      <dl className="stats reveal">
         {stats.map((s) => (
           <div className="stat" key={s.label}>
-            <span className="stat-value">{s.value}</span>
-            <span className="stat-label">{s.label}</span>
+            <dt>{s.label}</dt>
+            <dd>{s.value}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </div>
   </section>
 );

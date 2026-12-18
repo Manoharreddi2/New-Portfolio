@@ -1,19 +1,10 @@
 import React from 'react';
-import { navItems, profile } from '../data';
+import { profile } from '../data';
 
 const Footer = () => (
   <footer className="footer">
-    <div className="footer-inner">
-      <div>
-        <span className="logo-mark">{profile.initials}</span>
-        <p className="subtle">&copy; {new Date().getFullYear()} {profile.firstName} {profile.lastName}. All rights reserved.</p>
-      </div>
-      <nav className="footer-links" aria-label="Footer">
-        <a href="#home">Home</a>
-        {navItems.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
-      </nav>
-      <p className="subtle">Designed &amp; developed with ❤️</p>
-    </div>
+    <span>&copy; {new Date().getFullYear()} {profile.firstName} {profile.lastName}</span>
+    <a href="#home" className="text-link">Back to top ↑</a>
   </footer>
 );
 

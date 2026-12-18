@@ -2,7 +2,7 @@ export const profile = {
   firstName: 'Purukutapu',
   lastName: 'Manohar',
   initials: 'PM',
-  roles: ['Web Developer', 'Problem Solver', 'Tech Enthusiast'],
+  roles: ['Full-stack developer', 'Java & Python', 'Applied AI'],
   email: 'manoharreddy2210@gmail.com',
   github: 'https://github.com/Manoharreddi2',
   linkedin: 'https://www.linkedin.com/in/purukutapu-manohar-a40220254',
@@ -17,9 +17,9 @@ export const greetings = [
 
 export const navItems = [
   { id: 'about', label: 'About' },
-  { id: 'education', label: 'Education' },
+  { id: 'projects', label: 'Work' },
   { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -56,6 +56,8 @@ export const skills = [
 export const projects = [
   {
     title: 'Enterprise Document Intelligence',
+    image: '/work/rag.webp',
+    imageAlt: 'Chat answer with numbered citations to the source policy document',
     tagline: 'RAG system with cited, verifiable answers',
     description:
       'Upload PDFs and Word files, then ask questions in plain English and get streamed answers that cite the exact page. Hybrid search (Qdrant + BM25) with cross-encoder reranking scores 96% answer accuracy on a 135-question benchmark and refuses when the documents don\'t know.',
@@ -64,6 +66,8 @@ export const projects = [
   },
   {
     title: 'Podsty',
+    image: '/work/podsty.webp',
+    imageAlt: 'Podsty Android app: home, now playing and shared moment screens',
     tagline: 'Podcast discovery & streaming app',
     description:
       'An editorial-style podcast app built on Apple\'s directory and real RSS feeds, with a persistent player, queue, playlists, bookmarks, synced transcripts, resume-where-you-left-off and personal recommendations. Also ships as an Android app.',
@@ -72,6 +76,7 @@ export const projects = [
   },
   {
     title: 'Cartly',
+    cover: { hue: 'emerald', statement: 'Ten services. One storefront.', lines: ['10 Spring Boot services', 'API gateway', 'Docker Compose'] },
     tagline: 'Microservices e-commerce platform',
     description:
       'A full online store split into ten Spring Boot services (auth, users, products, categories, cart, inventory, orders, payments and notifications) behind a Spring Cloud API gateway, with a React storefront and a one-command Docker Compose stack.',
@@ -80,6 +85,7 @@ export const projects = [
   },
   {
     title: 'Street Monitor',
+    cover: { hue: 'amber', statement: 'From pothole to resolved.', lines: ['Report', 'Upvote', 'Resolve'] },
     tagline: 'Civic-tech issue reporting',
     description:
       'Citizens report potholes and broken infrastructure with location, photos and severity on a live map, and upvote what matters most. Authorities triage and resolve reports from a dashboard with status updates.',
@@ -89,6 +95,7 @@ export const projects = [
   },
   {
     title: 'Zybus',
+    cover: { hue: 'violet', statement: 'Pick a seat. Pay by UPI.', lines: ['20+ cities', 'Razorpay', 'PDF tickets'] },
     tagline: 'Bus ticket booking with payments',
     description:
       'A full-stack bus booking app: search routes across 20+ cities, pick seats on an interactive grid, pay by UPI through the Razorpay gateway and download a PDF ticket. Firebase handles sign-in and storage.',

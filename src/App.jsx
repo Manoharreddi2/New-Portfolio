@@ -33,36 +33,22 @@ function App() {
     );
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    // Soft spotlight that follows the cursor (desktop only)
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const onMove = (e) => {
-      document.documentElement.style.setProperty('--mx', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--my', `${e.clientY}px`);
-    };
-    if (finePointer) window.addEventListener('mousemove', onMove, { passive: true });
-
     return () => {
       observer.disconnect();
-      window.removeEventListener('mousemove', onMove);
     };
   }, []);
 
   return (
     <>
-      <div className="bg-layer" aria-hidden="true">
-        <div className="bg-grid" />
-        <div className="bg-spotlight" />
-      </div>
-
       <Navbar isDarkMode={isDarkMode} toggleTheme={() => setIsDarkMode((d) => !d)} />
 
       <Hero isDarkMode={isDarkMode} />
 
       <main className="container">
         <About />
-        <Education />
-        <Skills />
         <Projects />
+        <Skills />
+        <Education />
         <Contact />
       </main>
 

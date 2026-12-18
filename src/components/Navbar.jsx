@@ -35,7 +35,7 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${isMenuOpen ? 'menu-open' : ''}`}>
       <div className="nav-inner">
         <a href="#home" className="nav-logo" onClick={closeMenu} aria-label="Back to top">
-          <span className="logo-mark">{profile.initials}</span>
+          <span className="wordmark">{profile.lastName}<span>.</span></span>
         </a>
 
         <ul className="nav-links">

@@ -36,7 +36,7 @@ const Hero = ({ isDarkMode }) => {
                 </span>
               ))}
             </span>
-            <span className="hero-name">{profile.firstName} {profile.lastName}</span>
+            <span className="hero-name">{profile.firstName} <em>{profile.lastName}</em></span>
           </h1>
 
           <p className="hero-sub">{profile.roles.join(' · ')}</p>

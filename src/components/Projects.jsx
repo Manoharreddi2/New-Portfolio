@@ -1,41 +1,66 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
 import { projects } from '../data';
-import { Icon, GithubIcon } from './Icons';
+import { Icon } from './Icons';
+
+const Visual = ({ project }) => {
+  if (project.image) {
+    return (
+      <div className="work-visual">
+        <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
+      </div>
+    );
+  }
+  return (
+    <div className={`work-visual work-cover cover-${project.cover.hue}`} aria-hidden="true">
+      <span className="cover-title">{project.cover.statement}</span>
+      <span className="cover-lines">
+        {project.cover.lines.map((l) => <span key={l}>{l}</span>)}
+      </span>
+    </div>
+  );
+};
 
 const Projects = () => (
   <section id="projects" className="section">
-    <SectionHeader eyebrow="Projects" title="Selected work">
-      Projects I'm proudest of, from RAG and microservices to live products.
+    <SectionHeader eyebrow="Selected work" title={<>Things I&apos;ve <em>built</em></>}>
+      From retrieval-augmented AI to microservices and products with real users.
     </SectionHeader>
-    <div className="projects-grid">
+
+    <div className="work-list">
       {projects.map((p, i) => (
-        <article
-          className="card project-card reveal"
-          key={p.title}
-          style={{ transitionDelay: `${(i % 3) * 0.08}s` }}
-        >
-          <div className="project-top">
-            <span className="project-num">{String(i + 1).padStart(2, '0')}</span>
-            {p.live && <span className="live-badge"><span className="pulse-dot" />Live</span>}
-          </div>
-          <h3>{p.title}</h3>
-          <p className="project-tagline">{p.tagline}</p>
-          <p className="muted">{p.description}</p>
-          <div className="tags small">
-            {p.tech.map((t) => <span className="tag" key={t}>{t}</span>)}
-          </div>
-          <div className="project-links">
-            {p.live && (
-              <a href={p.live} target="_blank" rel="noopener noreferrer" className="link-btn primary">
-                Live demo <Icon name="arrowUpRight" size={15} />
-              </a>
-            )}
-            {p.code && (
-              <a href={p.code} target="_blank" rel="noopener noreferrer" className="link-btn">
-                <GithubIcon size={15} /> Code
-              </a>
-            )}
+        <article className="work reveal" key={p.title}>
+          <a
+            className="work-media"
+            href={p.live || p.code}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${p.title}`}
+            tabIndex={-1}
+          >
+            <Visual project={p} />
+          </a>
+
+          <div className="work-info">
+            <div className="work-meta">
+              <span>{String(i + 1).padStart(2, '0')}</span>
+              <span>{p.tagline}</span>
+            </div>
+            <h3 className="work-title">{p.title}</h3>
+            <p className="work-desc">{p.description}</p>
+            <p className="work-stack">{p.tech.join(' · ')}</p>
+            <div className="work-links">
+              {p.live && (
+                <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-link">
+                  Visit site <Icon name="arrowUpRight" size={15} />
+                </a>
+              )}
+              {p.code && (
+                <a href={p.code} target="_blank" rel="noopener noreferrer" className="text-link">
+                  Source code <Icon name="arrowUpRight" size={15} />
+                </a>
+              )}
+            </div>
           </div>
         </article>
       ))}
