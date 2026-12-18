@@ -1,17 +1,12 @@
 import React from 'react';
 import { profile } from '../data';
 import { Icon, GithubIcon, LinkedinIcon } from './Icons';
-import { CloudShader } from './ui/CloudShader';
+import { BackgroundLines } from './ui/BackgroundLines';
 
-const SKIES = {
-  light: { skyTopColor: '#3876ba', skyBottomColor: '#8cbfe8', cloudColor: '#fbf8f2' },
-  dark: { skyTopColor: '#0b1630', skyBottomColor: '#3b5683', cloudColor: '#c3cde0' },
-};
-
-const Hero = ({ isDarkMode }) => {
+const Hero = () => {
   return (
     <header id="home" className="hero">
-      <CloudShader className="hero-sky" speed={1} count={6} {...SKIES[isDarkMode ? 'dark' : 'light']}>
+      <BackgroundLines className="hero-lines" svgOptions={{ duration: 10 }}>
         <div className="hero-copy">
           <h1 className="hero-title">
             <span className="hero-intro">I&apos;m</span>
@@ -21,10 +16,10 @@ const Hero = ({ isDarkMode }) => {
           <p className="hero-sub">{profile.roles.join(' · ')}</p>
 
           <div className="hero-cta">
-            <a href="#projects" className="btn btn-sky-primary">
+            <a href="#projects" className="btn btn-primary">
               View my work <Icon name="arrowDown" size={16} />
             </a>
-            <a href={`mailto:${profile.email}`} className="btn btn-sky-ghost">
+            <a href={`mailto:${profile.email}`} className="btn btn-ghost">
               <Icon name="mail" size={16} /> Get in touch
             </a>
           </div>
@@ -35,7 +30,7 @@ const Hero = ({ isDarkMode }) => {
             <a href={`mailto:${profile.email}`} aria-label="Email"><Icon name="mail" size={20} /></a>
           </div>
         </div>
-      </CloudShader>
+      </BackgroundLines>
     </header>
   );
 };

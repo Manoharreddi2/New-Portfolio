@@ -42,7 +42,7 @@ function App() {
     <>
       <Navbar isDarkMode={isDarkMode} toggleTheme={() => setIsDarkMode((d) => !d)} />
 
-      <Hero isDarkMode={isDarkMode} />
+      <Hero />
 
       <main className="container">
         <About />
