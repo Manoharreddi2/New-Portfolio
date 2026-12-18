@@ -1168,3 +1168,152 @@ html {
   border-radius: 50%;
   background: #34d399;
 }
+
+/* ==========================================================================
+   Location (Aceternity 3D Globe)
+   ========================================================================== */
+.location {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.location-copy .section-title {
+  margin-top: 18px;
+}
+
+.location-answer {
+  margin-top: 22px;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(6px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), filter 0.8s var(--ease);
+}
+
+.location-answer.is-shown {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.location-answer strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.location-lead {
+  margin-top: 10px;
+  color: var(--muted);
+  max-width: 420px;
+}
+
+.location-meta {
+  display: flex;
+  gap: 40px;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.location-meta dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.location-meta dd {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.location-globe {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-height: 620px;
+  width: 100%;
+}
+
+.globe-3d {
+  position: absolute;
+  inset: 0;
+}
+
+.globe-3d canvas {
+  cursor: grab;
+}
+
+.globe-3d canvas:active {
+  cursor: grabbing;
+}
+
+.globe-pin {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease-out;
+}
+
+.globe-pin.is-hidden {
+  opacity: 0;
+}
+
+.globe-pin-dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  animation: globe-pin-pulse 2s ease-out infinite;
+}
+
+@keyframes globe-pin-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(239, 68, 68, 0); }
+}
+
+.globe-pin-label {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #10181f;
+  background: #ffffff;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translate(-50%, 8px) scale(0.92);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.globe-pin.has-label .globe-pin-label {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-pin-dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .location {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .location-globe {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}

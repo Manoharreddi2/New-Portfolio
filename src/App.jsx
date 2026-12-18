@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Location from './components/Location';
 import About from './components/About';
 import Education from './components/Education';
 import Skills from './components/Skills';
@@ -45,6 +46,7 @@ function App() {
       <Hero />
 
       <main className="container">
+        <Location isDarkMode={isDarkMode} />
         <About />
         <Projects />
         <Skills />
