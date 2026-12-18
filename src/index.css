@@ -1289,6 +1289,12 @@ html {
   cursor: grabbing;
 }
 
+/* OrbitControls sets touch-action: none; let vertical swipes scroll the page. */
+.globe-3d .globe-touch,
+.globe-3d .globe-touch canvas {
+  touch-action: pan-y !important;
+}
+
 .globe-pin {
   position: relative;
   display: flex;

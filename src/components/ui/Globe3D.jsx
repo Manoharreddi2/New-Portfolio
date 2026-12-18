@@ -211,7 +211,7 @@ function Atmosphere({ radius, color, intensity, blur }) {
   );
 }
 
-function Scene({ markers, config, focus, active, arrived, isDarkMode, onArrive, canRotate }) {
+function Scene({ markers, config, focus, active, arrived, isDarkMode, onArrive, isTouch }) {
   const { camera } = useThree();
 
   useEffect(() => {
@@ -252,7 +252,11 @@ function Scene({ markers, config, focus, active, arrived, isDarkMode, onArrive, 
         makeDefault
         enablePan={false}
         enableZoom={false}
-        enableRotate={canRotate}
+        enableRotate
+        // On touch screens only allow sideways spinning, so up/down swipes
+        // can still scroll the page (the canvas uses touch-action: pan-y).
+        minPolarAngle={isTouch ? Math.PI / 2 : 0}
+        maxPolarAngle={isTouch ? Math.PI / 2 : Math.PI}
         rotateSpeed={0.4}
         enableDamping
         dampingFactor={0.1}
@@ -275,8 +279,7 @@ const defaultConfig = {
 
 export function Globe3D({ markers = [], focus, active = true, isDarkMode = false, config, className = '', onArrive }) {
   const merged = useMemo(() => ({ ...defaultConfig, ...config }), [config]);
-  // On touch screens dragging the globe would hijack page scrolling.
-  const [canRotate] = useState(() => !window.matchMedia('(pointer: coarse)').matches);
+  const [isTouch] = useState(() => window.matchMedia('(pointer: coarse)').matches);
   const [arrived, setArrived] = useState(false);
   const focusKey = focus ? `${focus.lat},${focus.lng}` : '';
   const [shownKey, setShownKey] = useState(focusKey);
@@ -295,7 +298,8 @@ export function Globe3D({ markers = [], focus, active = true, isDarkMode = false
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         dpr={[1, 2]}
         camera={{ fov: 45, near: 0.1, far: 1000, position: [0, 0, merged.radius * 3.5] }}
-        style={{ background: 'transparent', touchAction: canRotate ? 'none' : 'pan-y' }}
+        style={{ background: 'transparent' }}
+        className={isTouch ? 'globe-touch' : undefined}
       >
         <Suspense fallback={null}>
           <Scene
@@ -306,7 +310,7 @@ export function Globe3D({ markers = [], focus, active = true, isDarkMode = false
             arrived={arrived}
             isDarkMode={isDarkMode}
             onArrive={handleArrive}
-            canRotate={canRotate}
+            isTouch={isTouch}
           />
         </Suspense>
       </Canvas>
