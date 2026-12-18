@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { navItems, profile } from '../data';
 import { Icon } from './Icons';
+import LiveClock from './LiveClock';
 
 const Navbar = ({ isDarkMode, toggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -47,6 +48,10 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
         </ul>
 
         <div className="nav-actions">
+          <span className="nav-clock" title="My local time in India">
+            <span className="nav-clock-zone">IST</span>
+            <LiveClock />
+          </span>
           <button
             className="icon-btn"
             onClick={toggleTheme}

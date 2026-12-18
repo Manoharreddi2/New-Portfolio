@@ -2,6 +2,7 @@ import React from 'react';
 import { profile } from '../data';
 import { Icon } from './Icons';
 import { BackgroundLines } from './ui/BackgroundLines';
+import LiveClock from './LiveClock';
 
 const Contact = () => (
   <section id="contact" className="section contact">
@@ -15,6 +16,11 @@ const Contact = () => (
           {profile.email}
           <Icon name="arrowUpRight" size={28} />
         </a>
+        <p className="contact-time reveal">
+          <span className="contact-time-dot" aria-hidden="true" />
+          <span>It&apos;s <LiveClock /> in India right now</span>
+          <span className="contact-time-reply">I usually reply within a day</span>
+        </p>
         <div className="contact-links reveal">
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-link">
             LinkedIn <Icon name="arrowUpRight" size={15} />
