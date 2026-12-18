@@ -2,6 +2,7 @@ export const profile = {
   firstName: 'Purukutapu',
   lastName: 'Manohar',
   initials: 'PM',
+  availability: 'Open to full-time roles · Remote or anywhere in India',
   roles: ['Full-stack developer', 'Java & Python', 'Applied AI'],
   email: 'manoharreddy2210@gmail.com',
   github: 'https://github.com/Manoharreddi2',

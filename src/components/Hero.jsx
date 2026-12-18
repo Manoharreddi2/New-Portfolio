@@ -24,6 +24,11 @@ const Hero = () => {
             alt=""
           />
           <div className="hero-copy">
+            <p className="hero-status">
+              <span className="hero-status-dot" aria-hidden="true" />
+              {profile.availability}
+            </p>
+
             <h1 className="hero-title">
               <span className="hero-intro">I&apos;m</span>
               <span className="hero-name">{profile.firstName} <em>{profile.lastName}</em></span>
