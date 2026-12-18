@@ -415,13 +415,21 @@ html {
   }
 }
 
-@media (max-width: 1100px) {
-  .tracing-beam {
-    padding-left: 34px;
-  }
+/* In the hero the beam runs down the left gutter, beside the centred copy. */
+.hero-beam {
+  overflow: hidden;
+}
 
-  .tracing-beam-track {
-    left: -26px;
+.hero-beam .tracing-beam-track {
+  top: 120px;
+  left: max(8px, calc((100vw - var(--max)) / 2 - 56px));
+  z-index: 2;
+}
+
+/* Phones have no side margin, so the beam would cut across the buttons. */
+@media (max-width: 640px) {
+  .hero-beam .tracing-beam-track {
+    display: none;
   }
 }
 
