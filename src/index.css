@@ -808,6 +808,7 @@ h3 {
 .project-top {
   display: flex;
   align-items: center;
+  min-height: 26px;
   justify-content: space-between;
   margin-bottom: 18px;
 }
@@ -839,7 +840,14 @@ h3 {
 .project-card h3 {
   font-size: 1.3rem;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 4px;
+}
+
+.project-tagline {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 14px;
 }
 
 .project-card > p {

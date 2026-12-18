@@ -5,7 +5,7 @@ import { Icon } from './Icons';
 
 const Skills = () => (
   <section id="skills" className="section">
-    <SectionHeader eyebrow="Skills" title="Tools I reach for." />
+    <SectionHeader eyebrow="Skills" title="Skills & stack" />
     <div className="skills-grid">
       {skills.map((s, i) => (
         <div className="card skill-card reveal" key={s.title} style={{ transitionDelay: `${i * 0.06}s` }}>

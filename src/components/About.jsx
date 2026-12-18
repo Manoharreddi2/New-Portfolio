@@ -1,9 +1,9 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
-import { projects, skills } from '../data';
+import { skills } from '../data';
 
 const stats = [
-  { value: `${projects.length}+`, label: 'Projects built' },
+  { value: '40+', label: 'GitHub repositories' },
   { value: `${skills.reduce((n, s) => n + s.items.length, 0)}`, label: 'Skills & tools' },
   { value: '2025', label: 'B.Tech, CSE (AIML)' },
 ];

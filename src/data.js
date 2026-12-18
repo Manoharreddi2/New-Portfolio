@@ -45,72 +45,63 @@ export const education = [
 ];
 
 export const skills = [
-  { title: 'Frontend Development', icon: 'layout', items: ['HTML', 'CSS', 'JavaScript', 'React.js'] },
-  { title: 'Backend Development', icon: 'server', items: ['Java', 'Spring Boot', 'JDBC', 'MySQL (DB)', 'Python'] },
-  { title: 'Computer Science Subjects', icon: 'cpu', items: ['DSA', 'Operating Systems', 'Computer Networks'] },
-  { title: 'Build & Tools', icon: 'tool', items: ['Git', 'GitHub', 'Postman', 'IntelliJ', 'VS Code', 'Jupyter Notebook'] },
-  { title: 'Soft Skills', icon: 'users', items: ['Communication', 'Teamwork', 'Leadership'] },
+  { title: 'Languages', icon: 'code', items: ['Java', 'Python', 'TypeScript', 'JavaScript', 'SQL'] },
+  { title: 'Frontend & Mobile', icon: 'layout', items: ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'TanStack Query', 'Zustand', 'Framer Motion', 'Capacitor (Android)', 'HTML & CSS'] },
+  { title: 'Backend', icon: 'server', items: ['Spring Boot', 'Spring Security', 'Spring Cloud Gateway', 'JPA / Hibernate', 'FastAPI', 'Django', 'Node.js / Express', 'REST APIs', 'JWT & OAuth 2.0'] },
+  { title: 'AI & Data', icon: 'cpu', items: ['RAG', 'OpenAI API', 'Embeddings & Reranking', 'Qdrant', 'pgvector', 'ChromaDB', 'TensorFlow', 'OpenCV', 'Pandas & NumPy'] },
+  { title: 'Databases & Queues', icon: 'database', items: ['PostgreSQL', 'MySQL', 'Redis', 'MongoDB', 'Prisma', 'Celery'] },
+  { title: 'DevOps & Testing', icon: 'tool', items: ['Docker', 'Docker Compose', 'GitHub Actions', 'Vercel', 'Render', 'Playwright', 'Selenium', 'Pytest', 'Git'] },
 ];
 
 export const projects = [
   {
-    title: 'Zybus',
+    title: 'Envoy',
+    tagline: 'Autonomous AI job-application agent',
     description:
-      'A full-stack Bus Ticket Booking application with a pure black theme, React frontend, Spring Boot backend, and Firebase and Payment Gateway integration with Razorpay.',
-    live: 'https://zybus.vercel.app/',
-    code: 'https://github.com/Manoharreddi2/Zybus',
-    tech: ['React.js', 'Spring Boot', 'Firebase'],
-    featured: true,
+      'Finds jobs posted in the last 24 hours straight from company career pages (Greenhouse, Lever, Ashby, SmartRecruiters), scores each against your verified profile, tailors your resume and cover letter, waits for your approval, then tracks replies in Gmail.',
+    live: 'https://envoysite.vercel.app',
+    tech: ['React 19', 'TypeScript', 'FastAPI', 'PostgreSQL + pgvector', 'Redis', 'Celery', 'OpenAI', 'Gmail API', 'Docker'],
+  },
+  {
+    title: 'Enterprise Document Intelligence',
+    tagline: 'RAG system with cited, verifiable answers',
+    description:
+      'Upload PDFs and Word files, then ask questions in plain English and get streamed answers that cite the exact page. Hybrid search (Qdrant + BM25) with cross-encoder reranking scores 96% answer accuracy on a 135-question benchmark and refuses when the documents don\'t know.',
+    code: 'https://github.com/Manoharreddi2/RAG_Advance',
+    tech: ['FastAPI', 'React', 'Qdrant', 'BM25', 'Reranking', 'PostgreSQL', 'Redis', 'SSE', 'Docker'],
+  },
+  {
+    title: 'Podsty',
+    tagline: 'Podcast discovery & streaming app',
+    description:
+      'An editorial-style podcast app built on Apple\'s directory and real RSS feeds, with a persistent player, queue, playlists, bookmarks, synced transcripts, resume-where-you-left-off and personal recommendations. Also ships as an Android app.',
+    live: 'https://podsty.vercel.app',
+    tech: ['React 19', 'TypeScript', 'Tailwind CSS', 'Zustand', 'Express 5', 'PostgreSQL', 'Prisma', 'Capacitor'],
+  },
+  {
+    title: 'Cartly',
+    tagline: 'Microservices e-commerce platform',
+    description:
+      'A full online store split into ten Spring Boot services (auth, users, products, categories, cart, inventory, orders, payments and notifications) behind a Spring Cloud API gateway, with a React storefront and a one-command Docker Compose stack.',
+    code: 'https://github.com/Manoharreddi2/Cartly',
+    tech: ['Spring Boot', 'Spring Cloud Gateway', 'JWT', 'MySQL', 'React', 'Tailwind CSS', 'Docker Compose'],
   },
   {
     title: 'Street Monitor',
+    tagline: 'Civic-tech issue reporting',
     description:
-      'A civic-tech web app where citizens report infrastructure issues with location, photos, and severity, while others can upvote for visibility. Authorities manage and resolve these reports through a live dashboard with status updates.',
+      'Citizens report potholes and broken infrastructure with location, photos and severity on a live map, and upvote what matters most. Authorities triage and resolve reports from a dashboard with status updates.',
     live: 'https://street-monitor.vercel.app/',
     code: 'https://github.com/Manoharreddi2/Street-Monitor',
-    tech: ['Java 17', 'React.js', 'Spring Boot', 'JWT Auth', 'Spring Security', 'Google OAuth', 'MySQL', 'REST API', 'Docker'],
-    featured: true,
+    tech: ['Java 17', 'Spring Boot', 'Spring Security', 'Google OAuth', 'React', 'Leaflet', 'MySQL', 'Docker'],
   },
   {
-    title: 'Task Management API',
+    title: 'Zybus',
+    tagline: 'Bus ticket booking with payments',
     description:
-      'A secure Task Management REST API using Spring Boot with stateless JWT authentication, Spring Security, Hibernate, and MySQL.',
-    code: 'https://github.com/Manoharreddi2/Task-Project',
-    tech: ['Java 21', 'Spring Boot', 'JWT', 'Spring Security', 'Postman', 'Maven', 'MySQL', 'REST API'],
-  },
-  {
-    title: 'Student Management System',
-    description:
-      'A Spring Boot REST API for managing student records using JPA and MySQL, supporting full CRUD operations.',
-    code: 'https://github.com/Manoharreddi2/demoForJpa',
-    tech: ['Java', 'Spring Boot', 'MySQL', 'Postman', 'JPA', 'Maven'],
-  },
-  {
-    title: 'AI-Powered House Interior Design',
-    description:
-      'An AI-powered interior design remodeling application using the Replicate API, letting users upload images and generate realistic redesigned interiors through prompt-based inputs.',
-    code: 'https://github.com/Manoharreddi2/AI-Powered-House-Interior-Design',
-    tech: ['Python', 'Replicate API', 'DelphiFMX', 'Image Processing', 'REST APIs'],
-  },
-  {
-    title: 'Driver Drowsiness Detection',
-    description:
-      'A machine-learning system that monitors driver alertness, with real-time facial recognition and alert mechanisms to keep the road safer.',
-    code: 'https://github.com/Manoharreddi2/Driver-Drowsiness-Detection',
-    tech: ['Python', 'OpenCV', 'TensorFlow'],
-  },
-  {
-    title: 'Fake Accounts Detection',
-    description:
-      'A fake account detection system using an ANN with TensorFlow, covering data preprocessing, model training and evaluation, with a Tkinter GUI for real-time profile prediction.',
-    code: 'https://github.com/Manoharreddi2/Fake-Accounts-Detection-Using-ML',
-    tech: ['Python', 'TensorFlow', 'Tkinter', 'ANN'],
-  },
-  {
-    title: 'Nike Website',
-    description:
-      'A responsive Nike storefront focused on seamless navigation, dynamic features and optimized performance for an engaging shopping experience.',
-    code: 'https://github.com/Manoharreddi2/Projectt-Nike',
-    tech: ['HTML', 'CSS'],
+      'A full-stack bus booking app: search routes across 20+ cities, pick seats on an interactive grid, pay by UPI through the Razorpay gateway and download a PDF ticket. Firebase handles sign-in and storage.',
+    live: 'https://zybus.vercel.app/',
+    code: 'https://github.com/Manoharreddi2/Zybus',
+    tech: ['React', 'Spring Boot', 'Java 17', 'Firebase Auth', 'Firestore', 'Razorpay'],
   },
 ];
