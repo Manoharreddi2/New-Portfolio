@@ -20,7 +20,7 @@ export const navItems = [
 export const education = [
   {
     title: 'Bachelor of Technology',
-    degree: 'Computer Science and Engineering, Artificial Intelligence & Machine Learning (AIML)',
+    degree: 'Computer Science and Engineering (Artificial Intelligence & Machine Learning)',
     school: "St Peter's Engineering College",
     years: '2021 – 2025',
   },
