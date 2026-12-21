@@ -8,7 +8,9 @@ const Hero = () => {
     <header id="home" className="hero">
       <TracingBeam className="hero-beam">
         <div className="hero-photo">
+          <div className="hero-stars" aria-hidden="true" />
           {/* Day photo shows in light mode, night photo in dark mode; CSS crossfades them with a blur. */}
+          <div className="hero-scene" aria-hidden="true">
           <img
             className="hero-photo-img hero-photo-day"
             src="/hero/mountains.webp"
@@ -23,6 +25,7 @@ const Hero = () => {
             sizes="100vw"
             alt=""
           />
+          </div>
           <div className="hero-copy">
             <p className="hero-status">
               <span className="hero-status-dot" aria-hidden="true" />
@@ -32,6 +35,7 @@ const Hero = () => {
             <h1 className="hero-title">
               <span className="hero-intro">I&apos;m</span>
               <span className="hero-name">{profile.firstName} <em>{profile.lastName}</em></span>
+              <span className="hero-script">{profile.tagline}</span>
             </h1>
 
             <p className="hero-sub">{profile.roles.join(' · ')}</p>

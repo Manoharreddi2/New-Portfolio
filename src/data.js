@@ -4,6 +4,7 @@ export const profile = {
   initials: 'PM',
   location: { city: 'Hyderabad', country: 'India', lat: 17.385, lng: 78.4867, coords: '17.38° N, 78.49° E' },
   availability: 'Open to full-time roles · Remote or anywhere in India',
+  tagline: 'I build things that just work.',
   roles: ['Full-stack developer', 'Java & Python', 'AI'],
   email: 'manoharreddy2210@gmail.com',
   github: 'https://github.com/Manoharreddi2',
