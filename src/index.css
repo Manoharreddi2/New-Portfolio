@@ -258,7 +258,7 @@ em {
    Hero (Aceternity Background Lines)
    ========================================================================== */
 .hero {
-  padding: 12px;
+  padding: 0;
 }
 
 .hero-photo {
@@ -266,11 +266,10 @@ em {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  height: calc(100svh - 24px);
+  /* Full-bleed: edge to edge, full screen height, no frame. */
+  height: 100svh;
   min-height: 760px;
-  max-height: 1000px;
   overflow: hidden;
-  border-radius: 24px;
   background: var(--hero-sky);
   color: var(--text);
   transition: background 1.1s var(--ease);
@@ -1056,14 +1055,6 @@ html {
 }
 
 @media (max-width: 640px) {
-  .hero {
-    padding: 8px;
-  }
-
-  .hero-photo {
-    height: calc(100svh - 16px);
-    border-radius: 20px;
-  }
 
   .hero-cta .btn {
     flex: 1 1 auto;
