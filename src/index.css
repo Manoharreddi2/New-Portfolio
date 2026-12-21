@@ -1368,3 +1368,129 @@ html {
     margin: 0 auto;
   }
 }
+
+/* ==========================================================================
+   GitHub activity
+   ========================================================================== */
+:root,
+[data-theme='dark'] {
+  --gh-0: rgba(236, 235, 230, 0.07);
+  --gh-1: #0e4429;
+  --gh-2: #006d32;
+  --gh-3: #26a641;
+  --gh-4: #39d353;
+}
+
+[data-theme='light'] {
+  --gh-0: rgba(21, 21, 19, 0.07);
+  --gh-1: #9be9a8;
+  --gh-2: #40c463;
+  --gh-3: #30a14e;
+  --gh-4: #216e39;
+}
+
+.gh {
+  margin-top: clamp(80px, 10vw, 140px);
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.gh-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 22px;
+}
+
+.gh-title {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.gh-title strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.gh-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gh-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.gh-graph {
+  /* Cells stretch to fill the width; below ~13px each the graph scrolls sideways instead. */
+  min-width: calc(var(--weeks) * 13px);
+}
+
+.gh-months,
+.gh-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+  gap: clamp(2px, 0.3vw, 4px);
+}
+
+.gh-months {
+  height: 18px;
+  font-size: 0.72rem;
+  color: var(--faint);
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.gh-week {
+  display: grid;
+  align-content: start;
+  gap: clamp(2px, 0.3vw, 4px);
+}
+
+.gh-day {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--gh-0);
+}
+
+.gh-day.gh-empty {
+  background: transparent;
+}
+
+.gh-day[data-level='1'] { background: var(--gh-1); }
+.gh-day[data-level='2'] { background: var(--gh-2); }
+.gh-day[data-level='3'] { background: var(--gh-3); }
+.gh-day[data-level='4'] { background: var(--gh-4); }
+
+.gh-graph.is-loading .gh-day {
+  animation: gh-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes gh-pulse {
+  50% { opacity: 0.45; }
+}
+
+.gh-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+.gh-legend .gh-day {
+  width: 11px;
+}
+
+.gh-legend span:first-child { margin-right: 4px; }
+.gh-legend span:last-child { margin-left: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-graph.is-loading .gh-day { animation: none; }
+}

@@ -2,6 +2,7 @@ import React from 'react';
 import SectionHeader from './SectionHeader';
 import { projects } from '../data';
 import { Icon } from './Icons';
+import GitHubActivity from './GitHubActivity';
 
 const Visual = ({ project }) => {
   if (project.image) {
@@ -65,6 +66,8 @@ const Projects = () => (
         </article>
       ))}
     </div>
+
+    <GitHubActivity />
   </section>
 );
 
