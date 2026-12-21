@@ -1,0 +1,95 @@
+import React, { useEffect, useRef } from 'react';
+import { reducedMotion } from './motion';
+
+// Live sky for the hero: drifting clouds (day), twinkling and shooting stars
+// (night) and drifting mist. The mouse/tilt depth effect lives in useHeroParallax.js.
+
+// Stars are generated once, outside render, so they stay put between renders.
+const STARS = Array.from({ length: 150 }, () => {
+  const big = Math.random() < 0.12;
+  return {
+    left: `${(Math.random() * 100).toFixed(2)}%`,
+    top: `${(Math.random() * 58).toFixed(2)}%`,
+    size: big ? 2.4 : 1.3,
+    delay: `${(-Math.random() * 4).toFixed(2)}s`,
+    duration: `${(2 + Math.random() * 3).toFixed(2)}s`,
+  };
+});
+
+export function HeroStars() {
+  const ref = useRef(null);
+
+  // A shooting star every few seconds, only at night and while the hero is on screen.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reducedMotion()) return undefined;
+    let visible = true;
+    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    io.observe(el);
+    const id = setInterval(() => {
+      if (!visible || document.hidden || document.documentElement.dataset.theme !== 'dark') return;
+      const s = document.createElement('i');
+      s.className = 'hero-shoot';
+      s.style.left = `${45 + Math.random() * 45}%`;
+      s.style.top = `${4 + Math.random() * 20}%`;
+      el.appendChild(s);
+      setTimeout(() => s.remove(), 1400);
+    }, 4500);
+    return () => { clearInterval(id); io.disconnect(); };
+  }, []);
+
+  return (
+    <div className="hero-stars" ref={ref}>
+      {STARS.map((s, i) => (
+        <i
+          key={i}
+          className="hero-star"
+          style={{ left: s.left, top: s.top, width: s.size, height: s.size, animationDelay: s.delay, animationDuration: s.duration }}
+        />
+      ))}
+    </div>
+  );
+}
+
+export function HeroClouds() {
+  return (
+    <div className="hero-clouds">
+      <svg viewBox="0 0 2880 560" preserveAspectRatio="none">
+        <defs>
+          <filter id="hero-cloud-noise" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.006" numOctaves="5" seed="3" stitchTiles="stitch" />
+            <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 3.4 -2.05" />
+          </filter>
+          <linearGradient id="hero-cloud-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff" />
+            <stop offset="0.75" stopColor="#fff" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <mask id="hero-cloud-mask"><rect width="2880" height="560" fill="url(#hero-cloud-fade)" /></mask>
+        </defs>
+        <rect width="2880" height="560" filter="url(#hero-cloud-noise)" mask="url(#hero-cloud-mask)" />
+      </svg>
+    </div>
+  );
+}
+
+export function HeroMist() {
+  return (
+    <div className="hero-mist">
+      <svg viewBox="0 0 2880 300" preserveAspectRatio="none">
+        <defs>
+          <filter id="hero-mist-noise" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.003 0.02" numOctaves="4" seed="9" stitchTiles="stitch" />
+            <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.8 -0.6" />
+          </filter>
+          <linearGradient id="hero-mist-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#fff" />
+          </linearGradient>
+          <mask id="hero-mist-mask"><rect width="2880" height="300" fill="url(#hero-mist-fade)" /></mask>
+        </defs>
+        <rect width="2880" height="300" filter="url(#hero-mist-noise)" mask="url(#hero-mist-mask)" />
+      </svg>
+    </div>
+  );
+}
