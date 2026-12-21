@@ -19,22 +19,30 @@ const STARS = Array.from({ length: 150 }, () => {
 export function HeroStars() {
   const ref = useRef(null);
 
-  // A shooting star every few seconds, only at night and while the hero is on screen.
+  // Shooting stars about every second or two (sometimes two together),
+  // only at night and while the hero is on screen.
   useEffect(() => {
     const el = ref.current;
     if (!el || reducedMotion()) return undefined;
     let visible = true;
     const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
     io.observe(el);
+    const launch = () => {
+      const s = document.createElement('i');
+      const duration = 0.8 + Math.random() * 0.7;
+      s.className = 'hero-shoot';
+      s.style.left = `${15 + Math.random() * 80}%`;
+      s.style.top = `${2 + Math.random() * 33}%`;
+      s.style.width = `${100 + Math.random() * 130}px`;
+      s.style.animationDuration = `${duration.toFixed(2)}s`;
+      el.appendChild(s);
+      setTimeout(() => s.remove(), duration * 1000 + 300);
+    };
     const id = setInterval(() => {
       if (!visible || document.hidden || document.documentElement.dataset.theme !== 'dark') return;
-      const s = document.createElement('i');
-      s.className = 'hero-shoot';
-      s.style.left = `${45 + Math.random() * 45}%`;
-      s.style.top = `${4 + Math.random() * 20}%`;
-      el.appendChild(s);
-      setTimeout(() => s.remove(), 1400);
-    }, 4500);
+      if (Math.random() < 0.75) launch();
+      if (Math.random() < 0.2) setTimeout(launch, 250 + Math.random() * 400);
+    }, 1200);
     return () => { clearInterval(id); io.disconnect(); };
   }, []);
 
