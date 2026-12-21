@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { profile } from '../data';
 import { Icon, GithubIcon, LinkedinIcon } from './Icons';
-import { HeroStars, HeroClouds, HeroMist } from './ui/HeroSky';
+import { HeroStars, HeroClouds, HeroMist, HeroCloudBank } from './ui/HeroSky';
 import { useHeroParallax } from './ui/useHeroParallax';
 
 const Hero = () => {
@@ -39,6 +39,9 @@ const Hero = () => {
         </div>
         <div className="hero-layer" data-depth="1" aria-hidden="true">
           <HeroMist />
+        </div>
+        <div aria-hidden="true">
+          <HeroCloudBank />
         </div>
         <div className="hero-copy">
           <p className="hero-status">

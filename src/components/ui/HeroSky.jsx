@@ -93,3 +93,33 @@ export function HeroMist() {
     </div>
   );
 }
+
+// A soft cloud bank along the bottom of the hero that melts into the page,
+// so the mountains rise out of the clouds with no hard edge.
+export function HeroCloudBank() {
+  return (
+    <div className="hero-cloudbank">
+      <svg viewBox="0 0 2880 420" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="hero-bank-rise" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.55" stopColor="#fff" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#fff" stopOpacity="1" />
+          </linearGradient>
+          <filter id="hero-bank-noise" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.011" numOctaves="5" seed="7" stitchTiles="stitch" result="n" />
+            <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na" />
+            <feComposite in="SourceGraphic" in2="na" operator="arithmetic" k1="0" k2="1" k3="0.95" k4="-0.5" />
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="0" intercept="1" />
+              <feFuncG type="linear" slope="0" intercept="1" />
+              <feFuncB type="linear" slope="0" intercept="1" />
+              <feFuncA type="linear" slope="2.4" intercept="-0.15" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+        <rect width="2880" height="420" fill="url(#hero-bank-rise)" filter="url(#hero-bank-noise)" />
+      </svg>
+    </div>
+  );
+}
