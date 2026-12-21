@@ -416,7 +416,14 @@ em {
   transition: filter 1.1s var(--ease);
 }
 
+/* At night the cloud bank is a thin, low mist, so the peaks stay clear. */
+[data-theme='dark'] .hero-cloudbank {
+  height: 18%;
+}
+
+/* Opacity on the clouds only, so the fade into the page still reaches full strength. */
 [data-theme='dark'] .hero-cloudbank svg {
+  opacity: 0.7;
   filter: brightness(0.22) sepia(1) hue-rotate(180deg) saturate(1.8);
 }
 
@@ -461,7 +468,7 @@ em {
 }
 
 .hero-photo-night {
-  height: 128%;
+  height: 118%;
   object-position: center top;
 }
 
@@ -476,7 +483,8 @@ em {
 
 [data-theme='dark'] .hero-photo-night {
   opacity: 1;
-  filter: blur(0);
+  /* A little brighter, so the snow stands out against the night sky. */
+  filter: blur(0) brightness(1.15);
   transform: scale(1);
 }
 
