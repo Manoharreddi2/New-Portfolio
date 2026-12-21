@@ -34,6 +34,10 @@ const Hero = () => {
             />
           </div>
         </div>
+        {/* An extra big mountain on the left, cut from the same photo (light mode only). */}
+        <div className="hero-layer" data-depth="0.45" aria-hidden="true">
+          <img className="hero-peak" src="/hero/mountain-left.webp" alt="" />
+        </div>
         <div className="hero-layer" data-depth="0.35" aria-hidden="true">
           <HeroClouds />
         </div>

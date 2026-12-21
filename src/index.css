@@ -395,6 +395,19 @@ em {
   animation: hero-drift 55s linear infinite reverse;
 }
 
+.hero-peak {
+  position: absolute;
+  left: 0;
+  bottom: 20%;
+  width: min(54vw, 940px);
+  opacity: 0.9;
+  transition: opacity 1.1s var(--ease);
+}
+
+[data-theme='dark'] .hero-peak {
+  opacity: 0;
+}
+
 /* Cloud bank: fluffy clouds rising from the bottom, then a fade into the page. */
 .hero-cloudbank {
   position: absolute;
