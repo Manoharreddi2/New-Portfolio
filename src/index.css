@@ -331,6 +331,74 @@ em {
   animation: hero-twinkle 3s ease-in-out infinite;
 }
 
+/* Tiny planets in the night sky */
+.hero-planet {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-jupiter {
+  left: 8%;
+  top: 22%;
+  width: 13px;
+  height: 13px;
+  background:
+    radial-gradient(ellipse 22% 13% at 64% 64%, #c56a45 0 55%, transparent 60%),
+    radial-gradient(circle at 35% 32%, rgba(255, 250, 235, 0.25), transparent 60%),
+    linear-gradient(180deg, #cdb995 0%, #c19c74 12%, #e6d6b6 20%, #e2cfac 28%, #b88d66 36%, #c99f76 41%, #e9dcc0 48%, #e3d2b0 56%, #bf956c 63%, #d6b98f 70%, #eadfc6 78%, #c7a984 90%, #b8a07e 100%);
+  box-shadow: inset -3px -2px 4px rgba(0, 0, 0, 0.6), 0 0 8px 2px rgba(255, 220, 170, 0.22);
+}
+
+.hero-mars {
+  left: 74%;
+  top: 14%;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle at 40% 38%, #f09a62, #c9532c 55%, #8a2f17);
+  box-shadow: inset -1px -1px 2px rgba(0, 0, 0, 0.5), 0 0 6px 2px rgba(255, 110, 60, 0.45);
+}
+
+.hero-saturn {
+  left: 88%;
+  top: 17%;
+  width: 36px;
+  height: 36px;
+  scale: 0.28;
+}
+
+.hero-saturn b {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e8d7a8 0 20%, #cdb07a 20% 34%, #efe0b8 34% 55%, #c8a873 55% 68%, #e4d1a0 68%);
+  box-shadow: inset -9px -5px 12px rgba(0, 0, 0, 0.6), 0 0 18px 3px rgba(255, 230, 170, 0.2);
+}
+
+.hero-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(72deg) rotate(-20deg);
+  background: radial-gradient(circle, transparent 0 38%, rgba(210, 190, 150, 0.5) 39% 44%, transparent 45% 47%, rgba(230, 212, 170, 0.85) 48% 58%, rgba(190, 170, 130, 0.45) 59% 66%, transparent 67%);
+}
+
+.hero-ring.front {
+  z-index: 2;
+  -webkit-mask: linear-gradient(180deg, transparent 50%, #000 50%);
+  mask: linear-gradient(180deg, transparent 50%, #000 50%);
+}
+
+@media (max-width: 640px) {
+  .hero-jupiter { left: 12%; top: 14.5%; width: 10px; height: 10px; }
+  .hero-saturn { left: 84%; top: 14.5%; scale: 0.22; }
+  .hero-mars { left: 7%; top: 31%; width: 5px; height: 5px; }
+}
+
 @keyframes hero-twinkle {
   0%, 100% { opacity: 0.25; }
   50% { opacity: 1; }
