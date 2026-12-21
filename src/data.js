@@ -8,6 +8,7 @@ export const profile = {
   email: 'manoharreddy2210@gmail.com',
   github: 'https://github.com/Manoharreddi2',
   linkedin: 'https://www.linkedin.com/in/purukutapu-manohar-a40220254',
+  resume: 'https://drive.google.com/file/d/1ixIOSZC9PYl_2kPa-zZg9D_zfUj86MWE/view?usp=sharing',
 };
 
 export const navItems = [

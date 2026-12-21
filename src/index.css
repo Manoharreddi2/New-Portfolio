@@ -198,6 +198,13 @@ em {
   transition: color 0.2s;
 }
 
+.nav-links a.nav-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+}
+
 .nav-links a:hover,
 .nav-links a.active {
   color: var(--text);

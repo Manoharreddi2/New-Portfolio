@@ -45,6 +45,11 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
               <a href={`#${id}`} onClick={closeMenu} className={active === id ? 'active' : ''}>{label}</a>
             </li>
           ))}
+          <li>
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="nav-resume" onClick={closeMenu}>
+              Résumé <Icon name="arrowUpRight" size={14} />
+            </a>
+          </li>
         </ul>
 
         <div className="nav-actions">

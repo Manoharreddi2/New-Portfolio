@@ -43,6 +43,9 @@ const Hero = () => {
               <a href={`mailto:${profile.email}`} className="btn btn-ghost">
                 <Icon name="mail" size={16} /> Get in touch
               </a>
+              <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                <Icon name="file" size={16} /> Résumé
+              </a>
             </div>
 
             <div className="hero-social">
