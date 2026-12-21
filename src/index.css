@@ -630,71 +630,8 @@ em {
   transform: translateY(-2px);
 }
 
-/* ==========================================================================
-   Tracing Beam (Aceternity)
-   ========================================================================== */
-.tracing-beam {
-  position: relative;
-}
-
 html {
   overflow-x: clip;
-}
-
-.tracing-beam-track {
-  position: absolute;
-  top: 12px;
-  left: -66px;
-  pointer-events: none;
-}
-
-.tracing-beam-dot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin-left: 27px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-}
-
-.tracing-beam-dot-core {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1px solid #d4d4d4;
-  background: #ffffff;
-}
-
-.tracing-beam-svg {
-  display: block;
-  margin-left: 16px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tracing-beam-glow {
-    display: none;
-  }
-}
-
-/* In the hero the beam runs down the left gutter, beside the centred copy. */
-.hero-beam {
-  overflow: hidden;
-}
-
-.hero-beam .tracing-beam-track {
-  top: 120px;
-  left: max(16px, calc((100vw - var(--max)) / 2 - 56px));
-  z-index: 2;
-}
-
-/* Phones have no side margin, so the beam would cut across the buttons. */
-@media (max-width: 640px) {
-  .hero-beam .tracing-beam-track {
-    display: none;
-  }
 }
 
 /* ==========================================================================
@@ -1204,16 +1141,6 @@ html {
     opacity: 1;
     transform: none;
   }
-}
-
-/* On the dark night sky, the beam's faint grey track needs to be lighter to show. */
-[data-theme='dark'] .hero-beam .tracing-beam-svg path:first-child {
-  stroke: #ffffff;
-  stroke-opacity: 0.35;
-}
-
-.hero-beam .tracing-beam-svg .tracing-beam-glow {
-  stroke-width: 2;
 }
 
 /* ==========================================================================
