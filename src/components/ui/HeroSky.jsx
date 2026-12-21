@@ -30,8 +30,10 @@ export function HeroStars() {
     const launch = () => {
       const s = document.createElement('i');
       const duration = 0.8 + Math.random() * 0.7;
-      s.className = 'hero-shoot';
-      s.style.left = `${15 + Math.random() * 80}%`;
+      // Half come from the right heading down-left, half from the left heading down-right.
+      const fromLeft = Math.random() < 0.5;
+      s.className = fromLeft ? 'hero-shoot from-left' : 'hero-shoot';
+      s.style.left = fromLeft ? `${Math.random() * 45}%` : `${45 + Math.random() * 50}%`;
       s.style.top = `${2 + Math.random() * 33}%`;
       s.style.width = `${100 + Math.random() * 130}px`;
       s.style.animationDuration = `${duration.toFixed(2)}s`;
