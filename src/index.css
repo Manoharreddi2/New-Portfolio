@@ -332,15 +332,64 @@ em {
 }
 
 /* Tiny planets in the night sky */
-.hero-planet {
+.hero-pl {
   position: absolute;
-  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
   transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: default;
+  outline: none;
+}
+
+.hero-pl-jupiter { left: 8%; top: 22%; }
+.hero-pl-mars { left: 74%; top: 14%; }
+.hero-pl-saturn { left: 88%; top: 17%; }
+
+:root:not([data-theme='dark']) .hero-pl {
+  pointer-events: none;
+}
+
+.hero-planet {
+  position: relative;
+  border-radius: 50%;
+  transition: filter 0.3s var(--ease);
+}
+
+.hero-pl:hover .hero-planet,
+.hero-pl:focus .hero-planet {
+  filter: brightness(1.35) drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+}
+
+.hero-pl-name {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 14, 26, 0.75);
+  backdrop-filter: blur(6px);
+  color: rgba(236, 235, 230, 0.92);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  pointer-events: none;
+}
+
+.hero-pl:hover .hero-pl-name,
+.hero-pl:focus .hero-pl-name {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .hero-jupiter {
-  left: 8%;
-  top: 22%;
   width: 13px;
   height: 13px;
   background:
@@ -351,8 +400,6 @@ em {
 }
 
 .hero-mars {
-  left: 74%;
-  top: 14%;
   width: 6px;
   height: 6px;
   background: radial-gradient(circle at 40% 38%, #f09a62, #c9532c 55%, #8a2f17);
@@ -360,8 +407,6 @@ em {
 }
 
 .hero-saturn {
-  left: 88%;
-  top: 17%;
   width: 36px;
   height: 36px;
   scale: 0.28;
@@ -394,9 +439,17 @@ em {
 }
 
 @media (max-width: 640px) {
-  .hero-jupiter { left: 12%; top: 14.5%; width: 10px; height: 10px; }
-  .hero-saturn { left: 84%; top: 14.5%; scale: 0.22; }
-  .hero-mars { left: 7%; top: 31%; width: 5px; height: 5px; }
+  .hero-pl-jupiter { left: 12%; top: 14.5%; }
+  .hero-pl-saturn { left: 84%; top: 14.5%; }
+  .hero-pl-mars { left: 7%; top: 31%; }
+  .hero-jupiter { width: 10px; height: 10px; }
+  .hero-saturn { scale: 0.22; }
+  .hero-mars { width: 5px; height: 5px; }
+  /* Small screens: show names beside the planets so the badge never covers them. */
+  .hero-pl-name { top: 50%; left: calc(100% - 4px); transform: translate(-4px, -50%); }
+  .hero-pl:hover .hero-pl-name,
+  .hero-pl:focus .hero-pl-name { transform: translate(0, -50%); }
+  .hero-pl-saturn .hero-pl-name { left: auto; right: calc(100% - 4px); transform: translate(4px, -50%); }
 }
 
 @keyframes hero-twinkle {
@@ -596,6 +649,12 @@ em {
   text-align: center;
   /* Start below the floating navbar on every screen height, not from the centre. */
   padding: clamp(112px, 15vh, 150px) 24px 0;
+  /* Let the mouse reach the planets in the empty sky around the text. */
+  pointer-events: none;
+}
+
+.hero-copy > * {
+  pointer-events: auto;
 }
 
 .hero-status {

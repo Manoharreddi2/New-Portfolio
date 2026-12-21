@@ -57,13 +57,22 @@ export function HeroStars() {
           style={{ left: s.left, top: s.top, width: s.size, height: s.size, animationDelay: s.delay, animationDuration: s.duration }}
         />
       ))}
-      {/* Tiny planets: Jupiter (left), Mars (top), Saturn (right). */}
-      <span className="hero-planet hero-jupiter" />
-      <span className="hero-planet hero-mars" />
-      <span className="hero-planet hero-saturn">
-        <i className="hero-ring back" />
-        <b />
-        <i className="hero-ring front" />
+      {/* Tiny planets: Jupiter (left), Mars (top), Saturn (right). Hover or tap shows the name. */}
+      <span className="hero-pl hero-pl-jupiter" tabIndex={0} aria-label="Jupiter">
+        <span className="hero-planet hero-jupiter" />
+        <span className="hero-pl-name">Jupiter</span>
+      </span>
+      <span className="hero-pl hero-pl-mars" tabIndex={0} aria-label="Mars">
+        <span className="hero-planet hero-mars" />
+        <span className="hero-pl-name">Mars</span>
+      </span>
+      <span className="hero-pl hero-pl-saturn" tabIndex={0} aria-label="Saturn">
+        <span className="hero-planet hero-saturn">
+          <i className="hero-ring back" />
+          <b />
+          <i className="hero-ring front" />
+        </span>
+        <span className="hero-pl-name">Saturn</span>
       </span>
     </div>
   );
