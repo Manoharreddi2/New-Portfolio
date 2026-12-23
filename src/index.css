@@ -331,7 +331,7 @@ em {
   animation: hero-twinkle 3s ease-in-out infinite;
 }
 
-/* Snow: flakes in the hero, and a cap that settles on the status badge */
+/* Snow falling in the hero at night */
 .hero-snow {
   position: absolute;
   inset: 0;
@@ -343,21 +343,6 @@ em {
 
 @keyframes snow-in {
   from { opacity: 0; }
-}
-
-.snow-cap {
-  position: absolute;
-  left: -1px;
-  top: -1px;
-  width: calc(100% + 2px);
-  height: calc(100% + 2px);
-  overflow: visible;
-  pointer-events: none;
-  fill: #f3f5fa;
-}
-
-.hero-status {
-  position: relative;
 }
 
 .snow-toggle.off {

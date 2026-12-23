@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { profile } from '../data';
 import { Icon, GithubIcon, LinkedinIcon } from './Icons';
 import { HeroStars, HeroClouds, HeroMist, HeroCloudBank } from './ui/HeroSky';
-import { Snowfall, SnowCap } from './ui/Snow';
+import { Snowfall } from './ui/Snow';
 import { useHeroParallax } from './ui/useHeroParallax';
 
 const Hero = ({ snowing }) => {
@@ -53,7 +53,6 @@ const Hero = ({ snowing }) => {
           <p className="hero-status">
             <span className="hero-status-dot" aria-hidden="true" />
             {profile.availability}
-            {snowing && <SnowCap seed={3} />}
           </p>
 
           <h1 className="hero-title">
