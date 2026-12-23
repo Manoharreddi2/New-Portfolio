@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 const TEXT = '.hero-intro, .hero-name, .hero-script, .hero-sub';
+const BUTTONS = '.hero-cta .btn';
 const GROW_SECONDS = 10;
 const WIPE_RADIUS = 30;
 
@@ -65,7 +66,7 @@ function ledgesFor(top, size, dpr) {
   return ledges;
 }
 
-/* Snow that settles on the hero lettering. Slide the cursor or a finger over it to brush it off. */
+/* Snow that settles on the hero lettering and buttons. Slide the cursor or a finger over it to brush it off. */
 export function TextSnow() {
   const ref = useRef(null);
 
@@ -96,6 +97,22 @@ export function TextSnow() {
       mask.width = cv.width;
       mask.height = cv.height;
       const g = mask.getContext('2d', { willReadFrequently: true });
+
+      // Read back whatever shape was just drawn between these heights and add its ledges.
+      const addShape = (from, height, size) => {
+        const y0 = Math.max(0, Math.floor(from * dpr));
+        const rows = Math.min(mask.height - y0, Math.ceil(height * dpr));
+        if (rows <= 0) return;
+        const { data } = g.getImageData(0, y0, mask.width, rows);
+        const top = new Float32Array(mask.width).fill(-1);
+        for (let x = 0; x < mask.width; x += 1) {
+          for (let y = 0; y < rows; y += 1) {
+            const alpha = data[(y * mask.width + x) * 4 + 3];
+            if (alpha > 100) { top[x] = (y0 + y + 1 - alpha / 255) / dpr; break; }
+          }
+        }
+        lines.push({ top: y0 / dpr, bottom: (y0 + rows) / dpr, ledges: ledgesFor(top, size, dpr) });
+      };
       photo.querySelectorAll(TEXT).forEach((el) => {
         // Measure unrotated, then draw with the element's own transform (the tagline is tilted).
         const cs = getComputedStyle(el);
@@ -123,19 +140,23 @@ export function TextSnow() {
             line.chars.forEach((c) => g.fillText(c.char, c.x - origin.left, baseline));
           }
 
-          const y0 = Math.max(0, Math.floor((line.top - origin.top - line.height * 0.4) * dpr));
-          const rows = Math.min(mask.height - y0, Math.ceil(line.height * 1.8 * dpr));
-          if (rows <= 0) return;
-          const { data } = g.getImageData(0, y0, mask.width, rows);
-          const top = new Float32Array(mask.width).fill(-1);
-          for (let x = 0; x < mask.width; x += 1) {
-            for (let y = 0; y < rows; y += 1) {
-              const alpha = data[(y * mask.width + x) * 4 + 3];
-              if (alpha > 100) { top[x] = (y0 + y + 1 - alpha / 255) / dpr; break; }
-            }
-          }
-          lines.push({ top: y0 / dpr, bottom: (y0 + rows) / dpr, ledges: ledgesFor(top, line.size, dpr) });
+          addShape(line.top - origin.top - line.height * 0.4, line.height * 1.8, line.size);
         });
+      });
+
+      photo.querySelectorAll(BUTTONS).forEach((el) => {
+        const box = el.getBoundingClientRect();
+        const x = box.left - origin.left;
+        const y = box.top - origin.top;
+        const r = box.height / 2;
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.clearRect(0, 0, mask.width, mask.height);
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        g.beginPath();
+        g.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5);
+        g.arc(x + box.width - r, y + r, r, -Math.PI / 2, Math.PI / 2);
+        g.fill();
+        addShape(y, box.height, box.height);
       });
     };
 
