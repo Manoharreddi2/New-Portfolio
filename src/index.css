@@ -346,6 +346,12 @@ em {
   z-index: 2;
 }
 
+/* A broom for sweeping the snow off; the hotspot sits on its bristles. Links keep the hand. */
+.hero-photo.snowing {
+  cursor: url('/cursor/broom.png') 9 23, auto;
+  cursor: image-set(url('/cursor/broom.png') 1x, url('/cursor/broom-2x.png') 2x) 9 23, auto;
+}
+
 @keyframes snow-in {
   from { opacity: 0; }
 }

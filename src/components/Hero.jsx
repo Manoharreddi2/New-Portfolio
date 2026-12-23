@@ -12,7 +12,7 @@ const Hero = ({ snowing }) => {
 
   return (
     <header id="home" className="hero">
-      <div className="hero-photo" ref={photoRef}>
+      <div className={`hero-photo ${snowing ? 'snowing' : ''}`} ref={photoRef}>
         {/* Layers shift by their depth with the mouse (or phone tilt): sky least, mist most. */}
         <div className="hero-layer" data-depth="0.25" aria-hidden="true">
           <HeroStars />
