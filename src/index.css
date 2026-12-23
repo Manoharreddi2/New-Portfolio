@@ -341,6 +341,11 @@ em {
   animation: snow-in 0.8s ease;
 }
 
+/* Settled snow sits on top of the lettering */
+.hero-text-snow {
+  z-index: 2;
+}
+
 @keyframes snow-in {
   from { opacity: 0; }
 }

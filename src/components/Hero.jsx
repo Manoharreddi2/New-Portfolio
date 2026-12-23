@@ -3,6 +3,7 @@ import { profile } from '../data';
 import { Icon, GithubIcon, LinkedinIcon } from './Icons';
 import { HeroStars, HeroClouds, HeroMist, HeroCloudBank } from './ui/HeroSky';
 import { Snowfall } from './ui/Snow';
+import { TextSnow } from './ui/TextSnow';
 import { useHeroParallax } from './ui/useHeroParallax';
 
 const Hero = ({ snowing }) => {
@@ -81,6 +82,7 @@ const Hero = ({ snowing }) => {
             <a href={`mailto:${profile.email}`} aria-label="Email"><Icon name="mail" size={20} /></a>
           </div>
         </div>
+        {snowing && <TextSnow />}
       </div>
     </header>
   );
