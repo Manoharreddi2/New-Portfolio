@@ -67,7 +67,6 @@ const Hero = ({ snowing }) => {
           <div className="hero-cta">
             <a href="#projects" className="btn btn-primary">
               View my work <Icon name="arrowDown" size={16} />
-              {snowing && <SnowCap seed={5} />}
             </a>
             <a href={`mailto:${profile.email}`} className="btn btn-ghost">
               <Icon name="mail" size={16} /> Get in touch
@@ -75,7 +74,6 @@ const Hero = ({ snowing }) => {
             </a>
             <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               <Icon name="file" size={16} /> Résumé
-              {snowing && <SnowCap seed={8.5} />}
             </a>
           </div>
 
