@@ -1756,3 +1756,8 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .gh-graph.is-loading .gh-day { animation: none; }
 }
+
+/* Keep the tagline inside the screen on very small phones. */
+@media (max-width: 350px) {
+  .hero-script { font-size: 1.7rem; }
+}
