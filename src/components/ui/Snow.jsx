@@ -25,9 +25,9 @@ export function Snowfall() {
       cv.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = '#fff';
-      flakes = Array.from({ length: Math.min(260, Math.round((w * h) / 9500)) }, () => ({
-        x: rand(0, w), y: rand(0, h), r: rand(1.1, 2.3), squash: rand(0.55, 0.95),
-        speed: rand(20, 46), alpha: rand(0.6, 1), phase: rand(0, 6.3), turn: rand(0, 3),
+      flakes = Array.from({ length: Math.min(650, Math.round((w * h) / 3800)) }, () => ({
+        x: rand(0, w), y: rand(0, h), r: rand(1.1, 2.7), squash: rand(0.55, 0.95),
+        speed: rand(24, 58), alpha: rand(0.6, 1), phase: rand(0, 6.3), turn: rand(0, 3),
       }));
     };
 
