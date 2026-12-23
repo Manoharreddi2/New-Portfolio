@@ -8,16 +8,25 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { reducedMotion } from './components/ui/motion';
 
 const getInitialDark = () => localStorage.getItem('theme') !== 'light';
 
 function App() {
   const [isDarkMode, setIsDarkMode] = useState(getInitialDark);
+  const [snowOn, setSnowOn] = useState(() => localStorage.getItem('snow') !== 'off');
+  // Snow is a night-time extra, and stays off for people who prefer less motion.
+  const canSnow = isDarkMode && !reducedMotion();
+  const snowing = canSnow && snowOn;
 
   useEffect(() => {
     document.documentElement.dataset.theme = isDarkMode ? 'dark' : 'light';
     localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
   }, [isDarkMode]);
+
+  useEffect(() => {
+    localStorage.setItem('snow', snowOn ? 'on' : 'off');
+  }, [snowOn]);
 
   useEffect(() => {
     // Reveal elements as they scroll into view
@@ -41,9 +50,15 @@ function App() {
 
   return (
     <>
-      <Navbar isDarkMode={isDarkMode} toggleTheme={() => setIsDarkMode((d) => !d)} />
+      <Navbar
+        isDarkMode={isDarkMode}
+        toggleTheme={() => setIsDarkMode((d) => !d)}
+        canSnow={canSnow}
+        snowing={snowing}
+        toggleSnow={() => setSnowOn((s) => !s)}
+      />
 
-      <Hero />
+      <Hero snowing={snowing} />
 
       <main className="container">
         <Location isDarkMode={isDarkMode} />

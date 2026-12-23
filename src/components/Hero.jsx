@@ -2,9 +2,10 @@ import React, { useRef } from 'react';
 import { profile } from '../data';
 import { Icon, GithubIcon, LinkedinIcon } from './Icons';
 import { HeroStars, HeroClouds, HeroMist, HeroCloudBank } from './ui/HeroSky';
+import { Snowfall, SnowCap } from './ui/Snow';
 import { useHeroParallax } from './ui/useHeroParallax';
 
-const Hero = () => {
+const Hero = ({ snowing }) => {
   const photoRef = useRef(null);
   useHeroParallax(photoRef);
 
@@ -47,10 +48,12 @@ const Hero = () => {
         <div aria-hidden="true">
           <HeroCloudBank />
         </div>
+        {snowing && <Snowfall />}
         <div className="hero-copy">
           <p className="hero-status">
             <span className="hero-status-dot" aria-hidden="true" />
             {profile.availability}
+            {snowing && <SnowCap seed={3} />}
           </p>
 
           <h1 className="hero-title">
@@ -64,12 +67,15 @@ const Hero = () => {
           <div className="hero-cta">
             <a href="#projects" className="btn btn-primary">
               View my work <Icon name="arrowDown" size={16} />
+              {snowing && <SnowCap seed={5} />}
             </a>
             <a href={`mailto:${profile.email}`} className="btn btn-ghost">
               <Icon name="mail" size={16} /> Get in touch
+              {snowing && <SnowCap seed={7} />}
             </a>
             <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               <Icon name="file" size={16} /> Résumé
+              {snowing && <SnowCap seed={8.5} />}
             </a>
           </div>
 
