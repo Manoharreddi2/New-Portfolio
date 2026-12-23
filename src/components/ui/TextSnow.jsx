@@ -35,7 +35,7 @@ function textLines(el) {
 function ledgesFor(top, size, dpr) {
   const ledges = [];
   const jump = Math.max(1.6, size * 0.05);
-  const depth = clamp(size * (size < 26 ? 0.09 : 0.125), 1.6, 13);
+  const depth = clamp(size * (size < 26 ? 0.06 : 0.08), 1.1, 8);
   let start = -1;
   for (let x = 0; x <= top.length; x += 1) {
     const solid = x < top.length && top[x] >= 0;
@@ -156,7 +156,7 @@ export function TextSnow() {
         g.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5);
         g.arc(x + box.width - r, y + r, r, -Math.PI / 2, Math.PI / 2);
         g.fill();
-        addShape(y, box.height, box.height);
+        addShape(y, box.height, box.height * 0.9);
       });
     };
 
