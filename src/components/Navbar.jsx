@@ -2,11 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { navItems, profile } from '../data';
 import { Icon } from './Icons';
 import LiveClock from './LiveClock';
-import { SnowCap } from './ui/Snow';
 
 const Navbar = ({ isDarkMode, toggleTheme, canSnow, snowing, toggleSnow }) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [active, setActive] = useState('');
 
@@ -17,7 +15,6 @@ const Navbar = ({ isDarkMode, toggleTheme, canSnow, snowing, toggleSnow }) => {
       ticking = true;
       window.requestAnimationFrame(() => {
         setIsScrolled(window.scrollY > 20);
-        setPastHero(window.scrollY > window.innerHeight * 0.7);
         const marker = window.innerHeight * 0.35;
         let current = '';
         navItems.forEach(({ id }) => {
@@ -36,9 +33,8 @@ const Navbar = ({ isDarkMode, toggleTheme, canSnow, snowing, toggleSnow }) => {
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <nav className={`navbar ${pastHero ? 'past-hero' : ''} ${isScrolled ? 'scrolled' : ''} ${isMenuOpen ? 'menu-open' : ''}`}>
+    <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${isMenuOpen ? 'menu-open' : ''}`}>
       <div className="nav-inner">
-        {snowing && <SnowCap depth={6} seed={1.5} />}
         <a href="#home" className="nav-logo" onClick={closeMenu} aria-label="Back to top">
           <span className="wordmark">{profile.lastName}<span>.</span></span>
         </a>

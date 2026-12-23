@@ -70,7 +70,6 @@ const Hero = ({ snowing }) => {
             </a>
             <a href={`mailto:${profile.email}`} className="btn btn-ghost">
               <Icon name="mail" size={16} /> Get in touch
-              {snowing && <SnowCap seed={7} />}
             </a>
             <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               <Icon name="file" size={16} /> Résumé

@@ -331,7 +331,7 @@ em {
   animation: hero-twinkle 3s ease-in-out infinite;
 }
 
-/* Snow: flakes in the hero, and caps that settle on the navbar, badge and buttons */
+/* Snow: flakes in the hero, and a cap that settles on the status badge */
 .hero-snow {
   position: absolute;
   inset: 0;
@@ -354,18 +354,10 @@ em {
   overflow: visible;
   pointer-events: none;
   fill: #f3f5fa;
-  transition: opacity 0.4s;
 }
 
-.hero-status,
-.hero-cta .btn {
+.hero-status {
   position: relative;
-}
-
-/* The navbar follows the page down, but its snow stays with the hero. */
-.navbar.past-hero .snow-cap,
-.navbar.menu-open .snow-cap {
-  opacity: 0;
 }
 
 .snow-toggle.off {
