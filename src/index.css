@@ -348,8 +348,8 @@ em {
 
 /* A hand for brushing the snow off; the hotspot is its palm. Links keep the pointer. */
 .hero-photo.snowing {
-  cursor: url('/cursor/hand.png') 16 16, auto;
-  cursor: image-set(url('/cursor/hand.png') 1x, url('/cursor/hand-2x.png') 2x) 16 16, auto;
+  cursor: url('/cursor/hand-white.png') 16 16, auto;
+  cursor: image-set(url('/cursor/hand-white.png') 1x, url('/cursor/hand-white-2x.png') 2x) 16 16, auto;
 }
 
 @keyframes snow-in {
