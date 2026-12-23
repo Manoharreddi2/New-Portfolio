@@ -346,10 +346,10 @@ em {
   z-index: 2;
 }
 
-/* A broom for sweeping the snow off; the hotspot sits on its bristles. Links keep the hand. */
+/* A hand for brushing the snow off; the hotspot is its palm. Links keep the pointer. */
 .hero-photo.snowing {
-  cursor: url('/cursor/broom.png') 9 23, auto;
-  cursor: image-set(url('/cursor/broom.png') 1x, url('/cursor/broom-2x.png') 2x) 9 23, auto;
+  cursor: url('/cursor/hand.png') 16 16, auto;
+  cursor: image-set(url('/cursor/hand.png') 1x, url('/cursor/hand-2x.png') 2x) 16 16, auto;
 }
 
 @keyframes snow-in {
