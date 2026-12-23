@@ -346,10 +346,9 @@ em {
   z-index: 2;
 }
 
-/* A hand for brushing the snow off; the hotspot is its palm. Links keep the pointer. */
+/* The system's open hand, for brushing the snow off. Links keep the pointer. */
 .hero-photo.snowing {
-  cursor: url('/cursor/hand-white.png') 16 16, auto;
-  cursor: image-set(url('/cursor/hand-white.png') 1x, url('/cursor/hand-white-2x.png') 2x) 16 16, auto;
+  cursor: grab;
 }
 
 @keyframes snow-in {
