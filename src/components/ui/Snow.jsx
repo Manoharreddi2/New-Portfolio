@@ -25,7 +25,7 @@ export function Snowfall() {
       cv.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = '#fff';
-      flakes = Array.from({ length: Math.min(850, Math.round((w * h) / 1900)) }, () => {
+      flakes = Array.from({ length: Math.min(420, Math.round((w * h) / 3800)) }, () => {
         // Mostly small, distant flakes; a few big, fast, softer ones close to the viewer.
         const near = Math.random() ** 3;
         return {
